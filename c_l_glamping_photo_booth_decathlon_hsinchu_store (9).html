@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>C&amp;L Glamping Photo Booth · Decathlon Hsinchu Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper-bg: #FAF8F4;
+      --paper-dot: #DDD8CE;
+      --ink: #1F1C1A;
+      --muted: #6C655E;
+      --sand: #E8E2D8;
+      --coral: #D25A41;
+      --coral-dark: #B8472E;
+      --card: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--paper-bg);
+      background-image: radial-gradient(var(--paper-dot) 1.35px, transparent 1.35px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'Noto Sans TC', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-ed { font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif; }
+    .font-mono-ed { font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .font-display { font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif; }
+    .font-syne { font-family: 'Syne', 'Space Grotesk', 'Noto Sans TC', sans-serif; }
+    .font-pixel { font-family: 'Silkscreen', 'DM Mono', monospace; }
+    .hidden { display: none !important; }
+
+    /* Sketchy hand-drawn ink cards & buttons */
+    .ink-card {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 4px 4px 0px rgba(31, 28, 26, 0.9);
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .btn-sketch {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.8px solid var(--ink);
+      border-radius: 9999px;
+      box-shadow: 2px 2.5px 0px var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, opacity 0.12s ease;
+      cursor: pointer;
+      min-height: 38px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      user-select: none;
+      touch-action: manipulation;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-sketch:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3.5px 0px var(--ink); background: #FBF7F0; }
+    .btn-sketch:active:not(:disabled) { transform: translate(1.5px, 1.5px); box-shadow: 1px 1px 0px var(--ink); }
+    .btn-sketch:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 1px 1px 0px rgba(31,28,26,0.3); }
+    .btn-sm { min-height: 32px; padding: 4px 10px; font-size: 12px; box-shadow: 1.5px 2px 0px var(--ink); }
+    .pill-active { background: var(--ink) !important; color: #FFFFFF !important; }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 9999px;
+      box-shadow: 3px 3.5px 0px var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, opacity 0.12s ease;
+      cursor: pointer;
+      min-height: 44px;
+      padding: 8px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      user-select: none;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .btn-coral:hover:not(:disabled) { background: var(--coral-dark); transform: translate(-1px, -1px); box-shadow: 4px 4.5px 0px var(--ink); }
+    .btn-coral:active:not(:disabled) { transform: translate(1.5px, 1.5px); box-shadow: 1px 1px 0px var(--ink); }
+    .btn-coral:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-ink {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 9999px;
+      box-shadow: 3px 3px 0px rgba(31, 28, 26, 0.28);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      cursor: pointer;
+      min-height: 44px;
+      padding: 8px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      user-select: none;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .btn-ink:hover:not(:disabled) { transform: translate(-1px, -1px); opacity: 0.94; }
+    .btn-ink:active:not(:disabled) { transform: translate(1.5px, 1.5px); }
+    .btn-ink:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Curtain animation */
+    #curtain-left, #curtain-right { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-box: fill-box; }
+    .booth-wrap:hover #curtain-left { transform: translateX(-14px); }
+    .booth-wrap:hover #curtain-right { transform: translateX(14px); }
+    .booth-open #curtain-left { transform: translateX(-62px) !important; }
+    .booth-open #curtain-right { transform: translateX(62px) !important; }
+
+    @keyframes twinkle { 0%, 100% { opacity: 0.45; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.15); } }
+    .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.8s ease-in-out infinite; }
+    .twinkle-2 { animation-delay: 0.95s; }
+    @keyframes ledPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    .led-pulse { animation: ledPulse 0.95s ease-in-out infinite; }
+    @keyframes flashAnim { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+    .camera-flash { animation: flashAnim 0.36s ease-out forwards; }
+
+    /* App Wrapper & Zone A Header */
+    .app-root {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    .site-header {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 30;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .header-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .header-brand {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1.8px solid var(--ink);
+      font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      box-shadow: 2px 2px 0px var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .header-step-label {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .badge-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 18px; height: 18px; padding: 0 4px;
+      border-radius: 9999px;
+      background: var(--coral); color: #FFFFFF;
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      border: 1px solid var(--ink);
+    }
+
+    /* 5-segment Story Progress Bar */
+    .story-progress {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      width: 100%;
+    }
+    .story-seg {
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(31, 28, 26, 0.14);
+      transition: background-color 0.25s ease;
+    }
+    .story-seg.done, .story-seg.active { background: var(--coral); }
+
+    /* Step Sections */
+    .site-main {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 1120px;
+      min-width: 0;
+      margin: 0 auto;
+      padding: 0 14px 28px;
+    }
+    .step-section { display: none; }
+    .step-section.active { display: block; animation: stepFade 0.24s ease forwards; }
+    @keyframes stepFade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Step 1 Landing */
+    .landing-wrap {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: calc(100dvh - 110px);
+      text-align: center;
+      padding: 8px 4px 20px;
+    }
+    .booth-wrap { width: 100%; max-width: min(88vw, 410px); margin: 0 auto; cursor: pointer; user-select: none; }
+    .booth-wrap svg { width: 100%; height: auto; display: block; }
+    .landing-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic; font-weight: 700;
+      font-size: clamp(28px, 6.2vw, 44px);
+      line-height: 1.12; margin: 6px 0 4px;
+      color: var(--ink);
+    }
+    .landing-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(10.5px, 2.7vw, 12.5px);
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .landing-cta { min-width: min(92%, 300px); padding: 12px 28px; font-size: 16px; }
+    .privacy-note { font-size: 11.5px; color: #7C736B; margin-top: 12px; }
+
+    /* Preview Canvas Box (EXPLICIT dimensions so iOS Safari never collapses it) */
+    .studio-preview-wrap {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; padding: 4px 0 8px;
+    }
+    .studio-preview-box {
+      position: relative;
+      width: min(100%, 660px);
+      aspect-ratio: 1800 / 1120;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 5px 5px 0px rgba(31, 28, 26, 0.16);
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+    .studio-preview-box canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .active-frame-label {
+      margin-top: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Filter Chips & Theme Cards */
+    .cat-bar {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      justify-content: center; margin-bottom: 10px;
+    }
+    .cat-chip {
+      background: #FFFFFF; color: var(--ink);
+      border: 1.6px solid var(--ink); border-radius: 9999px;
+      padding: 5px 12px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all 0.12s ease;
+    }
+    .cat-chip.active { background: var(--ink); color: #FFFFFF; }
+
+    .theme-grid {
+      display: flex; gap: 12px; overflow-x: auto;
+      padding: 6px 4px 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .theme-grid::-webkit-scrollbar { display: none; }
+
+    .theme-card {
+      flex: 0 0 232px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 6px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px rgba(31, 28, 26, 0.12);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .theme-card:hover { transform: translateY(-2px); }
+    .theme-card.selected { border-color: var(--coral); box-shadow: 3px 4px 0px rgba(210, 90, 65, 0.3); }
+    .theme-thumb-box {
+      position: relative; width: 100%; aspect-ratio: 1800 / 1120;
+      border-radius: 6px; overflow: hidden; border: 1px solid rgba(31,28,26,0.18);
+      background: #F4F0E8;
+    }
+    .theme-thumb-box canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+    .theme-card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 4px; padding: 6px 2px 2px;
+    }
+    .theme-card-name { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .theme-card-sub { font-size: 9.5px; font-family: 'DM Mono', monospace; color: var(--muted); }
+    .swatches { display: flex; flex-shrink: 0; }
+    .swatch { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--ink); margin-left: -3px; }
+    .swatch:first-child { margin-left: 0; }
+
+    /* Controls & Inputs */
+    .controls-panel {
+      width: 100%; max-width: 960px; margin: 10px auto 0;
+      padding: 16px; min-width: 0;
+    }
+    .controls-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+      width: 100%; min-width: 0;
+    }
+    .field-group { margin-bottom: 12px; width: 100%; max-width: 100%; min-width: 0; }
+    .field-group:last-child { margin-bottom: 0; }
+    .field-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+
+    /* CRITICAL: 16px font-size prevents iOS Safari auto-zoom */
+    .text-input {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 9px 12px;
+      background: var(--paper-bg);
+      border: 1.8px solid var(--ink);
+      border-radius: 12px;
+      color: var(--ink);
+      font-size: 16px;
+      font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--coral); }
+    .input-title { font-weight: 700; }
+    .input-sub { font-family: 'DM Mono', ui-monospace, monospace; font-size: 16px; letter-spacing: -0.02em; }
+
+    .preset-chips-row {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      width: 100%; max-width: 100%; min-width: 0;
+      margin-top: 8px;
+    }
+    .chip-btn {
+      background: var(--paper-bg); color: var(--ink);
+      border: 1.2px solid rgba(31,28,26,0.55); border-radius: 9999px;
+      padding: 4px 10px; font-size: 11px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+    }
+    .chip-btn:hover { background: var(--sand); }
+
+    .btn-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    .btn-row-3 .btn-sketch { padding: 5px 4px; font-size: 11.5px; min-width: 0; }
+
+    /* Desktop Step Action Bars */
+    .desktop-action-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 14px; padding-top: 12px;
+      border-top: 2px dashed var(--paper-dot); flex-wrap: wrap;
+    }
+
+    /* Mobile Sheet Tabs (hidden on desktop) */
+    .sheet-tabs { display: none; }
+
+    /* Step 3 Capture Studio */
+    .capture-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+    .camera-stage {
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      background: rgba(255,255,255,0.88);
+      border: 2px dashed #9D968B; border-radius: 20px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #camera-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cam-hud-top {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 12; pointer-events: none;
+    }
+    .cam-hud-top button { pointer-events: auto; }
+    .hud-pill {
+      background: rgba(31,28,26,0.78); color: #FFFFFF;
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.28);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .hud-btn { cursor: pointer; }
+    .idle-cam-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 16px; z-index: 10; }
+    .countdown-ov {
+      position: absolute; inset: 0; background: rgba(31,28,26,0.5);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 20;
+    }
+    .countdown-hud {
+      background: rgba(31,28,26,0.88); color: #FAF8F4;
+      font-family: 'DM Mono', monospace; font-size: 12px;
+      padding: 4px 12px; border-radius: 9999px; margin-bottom: 10px;
+    }
+    .countdown-num {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700;
+      font-size: 96px; line-height: 1; color: #FFFFFF; text-shadow: 0 4px 0 #1F1C1A;
+    }
+    .flash-ov { position: absolute; inset: 0; background: #FFFFFF; z-index: 30; pointer-events: none; }
+
+    .shutter-deck {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 10px;
+    }
+    .cam-status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 9999px;
+      background: #FFFFFF; border: 1.4px solid rgba(31,28,26,0.4);
+      font-size: 12px; font-weight: 700;
+    }
+    .cam-dot { width: 9px; height: 9px; border-radius: 50%; background: #9E2A2B; border: 1px solid var(--ink); }
+
+    .slots-card { margin-top: 12px; padding: 14px; }
+    .slots-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .slot-box {
+      position: relative; aspect-ratio: 1 / 1;
+      border-radius: 12px; overflow: hidden;
+      background: #F3EFE8; border: 2px dashed rgba(31,28,26,0.35);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .slot-box.filled { border-style: solid; border-color: rgba(31,28,26,0.65); }
+    .slot-box.cover { border-style: solid; border-color: var(--coral); box-shadow: 0 0 0 2px #FDECE7; }
+    .slot-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slot-badge {
+      position: absolute; top: 5px; left: 5px;
+      background: var(--coral); color: #FFFFFF;
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      padding: 2px 6px; border-radius: 9999px; border: 1px solid var(--ink);
+    }
+    .slot-del {
+      position: absolute; top: 5px; right: 5px;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: rgba(255,255,255,0.95); border: 1.5px solid var(--ink);
+      color: var(--coral-dark); font-size: 14px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .filter-scroll-row {
+      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px;
+      padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .filter-scroll-row::-webkit-scrollbar { display: none; }
+
+    /* Step 4 Printer */
+    .printer-wrap { max-width: 560px; margin: 12px auto; display: flex; flex-direction: column; align-items: center; }
+    .printer-body {
+      width: 100%; background: #FFFFFF;
+      border: 2.5px solid var(--ink); border-radius: 22px;
+      padding: 16px; box-shadow: 6px 6px 0px var(--ink);
+    }
+    .printer-slot-bar { height: 16px; background: var(--ink); border-radius: 9999px; width: 100%; position: relative; z-index: 2; }
+    .printer-mask {
+      overflow: hidden; border-top: 6px solid var(--ink);
+      background: var(--paper-bg);
+      border-left: 2px dashed #B2AAA0; border-right: 2px dashed #B2AAA0; border-bottom: 2px dashed #B2AAA0;
+      border-radius: 0 0 16px 16px;
+      padding: 10px 14px 18px;
+      display: flex; justify-content: center;
+    }
+    .eject-card {
+      width: 100%; max-width: 440px;
+      background: #FFFFFF;
+      transform: translateY(-104%);
+      filter: brightness(1.36) contrast(0.32) blur(2px) saturate(0.18);
+      transition: transform 2.2s cubic-bezier(0.18, 0.72, 0.3, 1), filter 2.5s ease-out;
+      box-shadow: 0 12px 28px rgba(31,28,26,0.22);
+    }
+    .eject-card.ejecting { transform: translateY(0%); }
+    .eject-card.developed { transform: translateY(0%); filter: none; transition: filter 0.4s ease-out; }
+    .eject-card canvas { width: 100%; height: auto; display: block; }
+
+    /* Step 5 Final Card & Exports */
+    .final-card-wrap {
+      perspective: 1400px;
+      width: min(100%, 720px);
+      margin: 0 auto;
+    }
+    .final-card-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1800 / 1120;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 0 16px 40px rgba(31,28,26,0.18);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.16s ease-out;
+    }
+    .final-card-inner canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+
+    .export-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px; max-width: 720px; margin: 16px auto 0;
+    }
+    .export-tile {
+      background: #FFFFFF; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 12px 10px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      box-shadow: 2.5px 3px 0px var(--ink);
+      transition: transform 0.12s ease;
+      font-family: inherit;
+    }
+    .export-tile:hover { transform: translateY(-2px); background: #FBF7F0; }
+    .export-tile.primary { background: var(--coral); color: #FFFFFF; }
+    .export-tile.primary:hover { background: var(--coral-dark); }
+    .export-tile-icon { font-size: 20px; line-height: 1; }
+    .export-tile-title { font-size: 13px; font-weight: 700; }
+    .export-tile-size { font-size: 10px; font-family: 'DM Mono', monospace; opacity: 0.78; }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(31, 28, 26, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .drawer-backdrop { justify-content: flex-end; padding: 0; }
+    .drawer-panel {
+      width: 100%; max-width: 360px; height: 100%;
+      background: var(--paper-bg); border-left: 2.5px solid var(--ink);
+      padding: 18px; display: flex; flex-direction: column;
+      box-shadow: -8px 0 30px rgba(31,28,26,0.22);
+    }
+    .drawer-list { flex: 1 1 0%; overflow-y: auto; padding: 12px 0; display: flex; flex-direction: column; gap: 12px; }
+
+    /* Save Image Lightbox (iOS Safari / LINE long-press save!) */
+    .lightbox-box {
+      width: 100%; max-width: 680px; max-height: 92dvh;
+      background: #FFFFFF; border: 2.5px solid var(--ink); border-radius: 20px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .lightbox-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .lightbox-img-wrap {
+      flex: 1 1 auto; min-height: 0; overflow: auto;
+      display: flex; align-items: center; justify-content: center;
+      background: #F4F0E8; border-radius: 12px; border: 1.5px solid var(--sand);
+      padding: 8px;
+    }
+    .lightbox-img-wrap img {
+      max-width: 100%; max-height: 62dvh; width: auto; height: auto;
+      display: block; border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+      -webkit-touch-callout: default;
+      user-select: auto;
+    }
+    .lightbox-tip {
+      background: #FFF6E8; border: 1.5px solid #E8C589; border-radius: 10px;
+      padding: 8px 12px; font-size: 12.5px; font-weight: 700; color: #5C3D0E;
+      text-align: center;
+    }
+    .lightbox-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0; pointer-events: none;
+      transition: all 0.24s ease; z-index: 100;
+      max-width: 92vw; padding: 8px 16px;
+      font-size: 13px; font-weight: 700; text-align: center;
+    }
+    .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .site-footer {
+      text-align: center; padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+      font-size: 11px; color: var(--muted);
+    }
+
+    /* Zone D mobile grounded action bar (hidden on desktop) */
+    .mobile-zone-d { display: none; }
+
+    /* ===================================================================== */
+    /* MOBILE 4-ZONE NATIVE 100dvh APP SHELL (<= 767px)                      */
+    /* ===================================================================== */
+    @media (max-width: 767px) {
+      .desktop-only { display: none !important; }
+      .site-footer { display: none; }
+
+      body.in-workflow {
+        height: 100dvh;
+        overflow: hidden;
+      }
+      body.in-workflow .app-root {
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+      }
+      body.in-workflow .site-main {
+        flex: 1 1 0%;
+        min-height: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .step-section.active.mobile-shell {
+        flex: 1 1 0%;
+        min-height: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      /* Zone B: Always-visible preview stage with EXPLICIT dimensions */
+      .mobile-zone-b {
+        flex: 0 0 auto;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 12px 6px;
+      }
+      .studio-preview-box,
+      #step-5 .final-card-inner {
+        width: min(76vw, 290px);
+        height: calc(min(76vw, 290px) * 0.6222);
+        aspect-ratio: 1800 / 1120;
+        flex: 0 0 auto;
+        box-shadow: 0 4px 12px rgba(31, 28, 26, 0.14);
+      }
+      /* Slightly compact on text/style tabs so inputs have generous room */
+      body.compact-preview .studio-preview-box,
+      body.compact-preview #step-5 .final-card-inner {
+        width: min(56vw, 210px);
+        height: calc(min(56vw, 210px) * 0.6222);
+      }
+      #step-5 .final-card-wrap {
+        width: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .active-frame-label { margin-top: 4px; font-size: 11px; }
+
+      /* Zone C: Internally scrolling rounded white bottom sheet */
+      .mobile-sheet {
+        flex: 1 1 0%;
+        min-height: 0;
+        width: 100%;
+        max-width: 100%;
+        background: #FFFFFF;
+        border-top: 2px solid var(--ink);
+        border-radius: 22px 22px 0 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .sheet-tabs {
+        flex: 0 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding: 10px 12px 8px;
+        border-bottom: 1.5px solid var(--sand);
+        background: #FFFFFF;
+        width: 100%;
+      }
+      .sheet-tab-btn {
+        background: var(--paper-bg); color: var(--ink);
+        border: 1.6px solid var(--ink); border-radius: 9999px;
+        padding: 7px 6px; font-size: 12px; font-weight: 700;
+        cursor: pointer; font-family: inherit;
+        white-space: nowrap;
+      }
+      .sheet-tab-btn.active { background: var(--ink); color: #FFFFFF; }
+
+      .mobile-sheet-scroll {
+        flex: 1 1 0%;
+        min-height: 0;
+        width: 100%;
+        max-width: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding: 10px 14px 16px;
+      }
+
+      .pane-hidden-mobile { display: none !important; }
+
+      /* 2-column thumbnail grid inside mobile bottom sheet */
+      .theme-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        overflow: visible;
+        padding: 2px 0 8px;
+      }
+      .theme-card { flex: none; width: 100%; min-width: 0; }
+
+      .controls-panel {
+        border: none; box-shadow: none; border-radius: 0;
+        padding: 0; margin: 0; background: transparent;
+      }
+      .controls-grid { grid-template-columns: 1fr; gap: 12px; }
+      .desktop-action-bar { display: none; }
+
+      /* Zone C for Step 3 */
+      .step3-scroll {
+        flex: 1 1 0%;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding: 6px 12px 14px;
+      }
+      .capture-layout { grid-template-columns: 1fr; gap: 8px; }
+      .slots-grid { gap: 7px; }
+
+      /* Zone D: Grounded bottom bar (NEVER position: fixed) */
+      .mobile-zone-d {
+        flex: 0 0 auto;
+        width: 100%;
+        background: #FFFFFF;
+        border-top: 2px solid var(--ink);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        z-index: 25;
+      }
+      .mobile-zone-d .btn-coral,
+      .mobile-zone-d .btn-ink { flex: 1 1 auto; }
+
+      .export-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 0; }
+      .export-tile { flex-direction: row; justify-content: space-between; padding: 12px 14px; }
+      .export-tile-left { display: flex; align-items: center; gap: 10px; }
+
+      .toast-msg { bottom: 84px; }
+      .step4-scroll {
+        flex: 1 1 0%; min-height: 0; overflow-y: auto; padding: 10px 14px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-root">
+    <!-- Zone A: Compact Header + 5-Segment Story Progress Bar -->
+    <header class="site-header">
+      <div class="header-row">
+        <div class="header-left">
+          <button id="header-back-btn" type="button" onclick="headerBack()" class="btn-sketch btn-sm hidden">‹ <span data-i18n="backShort">返回</span></button>
+          <button id="header-brand-btn" type="button" onclick="goToStep(1)" class="header-brand">C&amp;L · 新竹店</button>
+          <span id="header-step-label" class="header-step-label hidden">2/5 選相框</span>
+        </div>
+        <div class="header-actions">
+          <button id="sound-btn" type="button" onclick="toggleSound()" class="btn-sketch btn-sm" aria-label="Toggle Sound">
+            <span id="sound-icon">🔇</span><span id="sound-label" class="font-mono-ed" style="font-size:10px;">OFF</span>
+          </button>
+          <button type="button" onclick="toggleLang()" class="btn-sketch btn-sm font-mono-ed" aria-label="Switch Language">繁/EN</button>
+          <button type="button" onclick="openHistoryDrawer()" class="btn-sketch btn-sm" aria-label="Recent Cards">
+            <span>🗂</span><span id="history-badge" class="badge-count hidden">0</span>
+          </button>
+        </div>
+      </div>
+      <div id="story-progress" class="story-progress hidden" aria-label="Progress">
+        <div class="story-seg" data-seg="1"></div>
+        <div class="story-seg" data-seg="2"></div>
+        <div class="story-seg" data-seg="3"></div>
+        <div class="story-seg" data-seg="4"></div>
+        <div class="story-seg" data-seg="5"></div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <!-- ============================================================ -->
+      <!-- STEP 1: Hand-Drawn Glamping Vintage Photo Booth Landing      -->
+      <!-- ============================================================ -->
+      <section id="step-1" class="step-section active">
+        <div class="landing-wrap">
+          <div id="booth-wrap" class="booth-wrap" onclick="enterBooth()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();enterBooth();}" role="button" tabindex="0" aria-label="Enter C&amp;L Glamping Photo Booth">
+            <svg viewBox="0 0 430 336" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="curtainClip"><rect x="160" y="76" width="144" height="232" /></clipPath>
+              </defs>
+              <line x1="12" y1="314" x2="418" y2="314" stroke="#1F1C1A" stroke-width="2" stroke-linecap="round" opacity="0.2" />
+              <path class="twinkle" d="M 88 46 Q 90 56 100 58 Q 90 60 88 70 Q 86 60 76 58 Q 86 56 88 46 Z" fill="#FAF8F4" stroke="#1F1C1A" stroke-width="1.4" />
+              <circle cx="118" cy="28" r="2" fill="#1F1C1A" opacity="0.45" />
+              <circle cx="316" cy="26" r="2.2" fill="#1F1C1A" opacity="0.4" />
+              <!-- Marquee -->
+              <rect x="148" y="14" width="130" height="36" rx="8" fill="#FAF8F4" stroke="#1F1C1A" stroke-width="2.4" />
+              <rect x="153" y="19" width="120" height="26" rx="5" fill="none" stroke="#1F1C1A" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.7" />
+              <text x="213" y="37" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="700" font-size="18" fill="#1F1C1A">Photo Booth</text>
+              <!-- Left: Bell Tent & Lantern -->
+              <g transform="translate(8, 128)">
+                <path d="M 38 10 A 14 14 0 1 0 54 28 A 11 11 0 1 1 38 10 Z" fill="#F5D28A" stroke="#1F1C1A" stroke-width="1.6" stroke-linejoin="round" opacity="0.92" />
+                <path d="M 8 52 Q 30 42 52 50 Q 68 56 86 44" stroke="#1F1C1A" stroke-width="1.2" stroke-dasharray="3 4" fill="none" opacity="0.4" stroke-linecap="round" />
+                <ellipse cx="52" cy="184" rx="44" ry="5.5" fill="#1F1C1A" opacity="0.1" />
+                <line x1="16" y1="158" x2="2" y2="184" stroke="#1F1C1A" stroke-width="1.2" />
+                <line x1="88" y1="158" x2="100" y2="184" stroke="#1F1C1A" stroke-width="1.2" />
+                <path d="M 52 104 L 12 158 L 12 182 Q 52 190 92 182 L 92 158 Z" fill="#F5EFE4" stroke="#1F1C1A" stroke-width="2" stroke-linejoin="round" />
+                <line x1="52" y1="104" x2="26" y2="160" stroke="#1F1C1A" stroke-width="1" opacity="0.45" />
+                <line x1="52" y1="104" x2="78" y2="160" stroke="#1F1C1A" stroke-width="1" opacity="0.45" />
+                <line x1="52" y1="96" x2="52" y2="104" stroke="#1F1C1A" stroke-width="2" stroke-linecap="round" />
+                <circle cx="52" cy="95" r="2.2" fill="#D25A41" stroke="#1F1C1A" stroke-width="1" />
+                <polygon points="52,132 37,183 67,183" fill="#F5D28A" stroke="#1F1C1A" stroke-width="1.6" stroke-linejoin="round" />
+                <polygon points="52,132 37,183 45,183" fill="#E8B963" opacity="0.55" />
+                <line x1="52" y1="132" x2="52" y2="183" stroke="#1F1C1A" stroke-width="1.2" opacity="0.5" />
+                <g transform="translate(88, 160)">
+                  <path d="M 5 8 C 5 2, 13 2, 13 8" stroke="#1F1C1A" stroke-width="1.3" fill="none" />
+                  <rect x="4" y="8" width="10" height="3" rx="1" fill="#1F1C1A" />
+                  <rect x="4.5" y="11" width="9" height="10" rx="2" fill="#F5D28A" stroke="#1F1C1A" stroke-width="1.4" class="led-pulse" />
+                  <rect x="3.5" y="21" width="11" height="3.5" rx="1" fill="#1F1C1A" />
+                </g>
+              </g>
+              <!-- Right: Hsinchu Ridges, Signpost & Campfire -->
+              <g transform="translate(314, 88)">
+                <ellipse cx="48" cy="86" rx="40" ry="110" transform="rotate(-18 48 86)" stroke="#1F1C1A" stroke-width="1.15" stroke-dasharray="3 4" fill="none" opacity="0.38" />
+                <path class="twinkle twinkle-2" d="M 52 18 Q 55 34 71 37 Q 55 40 52 56 Q 49 40 33 37 Q 49 34 52 18 Z" fill="#FAF8F4" stroke="#1F1C1A" stroke-width="1.7" />
+                <path d="M 76 80 L 78 86 L 84 88 L 78 90 L 76 96 L 74 90 L 68 88 L 74 86 Z" fill="#1F1C1A" />
+                <polygon points="24,108 26.5,115 34,115 28,119.5 30,126.5 24,122 18,126.5 20,119.5 14,115 21.5,115" fill="none" stroke="#1F1C1A" stroke-width="1.4" />
+                <path d="M 6 196 Q 36 146 66 176 Q 84 156 100 196 Z" fill="#E3DDD2" stroke="#1F1C1A" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M 14 218 Q 50 162 96 218 Z" fill="#D5CEC1" stroke="#1F1C1A" stroke-width="1.6" stroke-linejoin="round" />
+                <g transform="translate(26, 132)">
+                  <line x1="39" y1="28" x2="39" y2="88" stroke="#1F1C1A" stroke-width="2.4" stroke-linecap="round" />
+                  <polygon points="0,0 76,0 84,15 76,30 0,30" fill="#FAF8F4" stroke="#1F1C1A" stroke-width="1.6" stroke-linejoin="round" />
+                  <text x="38" y="12.5" text-anchor="middle" font-family="DM Mono, monospace" font-weight="500" font-size="7.5" fill="#1F1C1A">Decathlon</text>
+                  <text x="38" y="22.5" text-anchor="middle" font-family="DM Mono, monospace" font-weight="500" font-size="7.0" fill="#1F1C1A">Hsinchu Store</text>
+                </g>
+                <g transform="translate(10, 190)">
+                  <path d="M 18 2 Q 14 -6 20 -12 Q 24 -16 20 -22" stroke="#1F1C1A" stroke-width="1.15" fill="none" opacity="0.45" stroke-linecap="round" />
+                  <path d="M 24 0 Q 28 -8 23 -15" stroke="#1F1C1A" stroke-width="1" fill="none" opacity="0.35" stroke-linecap="round" />
+                  <path d="M 19 2 C 11 10, 12 20, 19 22 C 26 20, 27 10, 19 2 Z" fill="#D25A41" stroke="#1F1C1A" stroke-width="1.5" stroke-linejoin="round" class="twinkle" />
+                  <path d="M 19 9 C 15 14, 15.5 19, 19 21 C 22.5 19, 23 14, 19 9 Z" fill="#F5D28A" />
+                  <line x1="6" y1="26" x2="32" y2="20" stroke="#6E523F" stroke-width="4" stroke-linecap="round" />
+                  <line x1="6" y1="20" x2="32" y2="26" stroke="#5A4232" stroke-width="4" stroke-linecap="round" />
+                </g>
+              </g>
+              <!-- Main Vintage Booth Cabinet -->
+              <rect x="116" y="48" width="194" height="266" rx="10" fill="#F7F1E6" stroke="#1F1C1A" stroke-width="2.6" />
+              <rect x="116" y="48" width="44" height="266" rx="8" fill="#ECE4D7" stroke="#1F1C1A" stroke-width="2.3" />
+              <rect x="128" y="162" width="20" height="62" rx="4" fill="#1F1C1A" />
+              <rect x="133" y="174" width="10" height="38" rx="1" fill="#0B0908" />
+              <path d="M 108 50 Q 158 64 213 52 Q 268 64 318 50" stroke="#1F1C1A" stroke-width="1.35" fill="none" opacity="0.85" />
+              <circle cx="128" cy="56" r="3.4" fill="#F5D28A" stroke="#1F1C1A" stroke-width="1.2" class="led-pulse" />
+              <circle cx="152" cy="59" r="3.4" fill="#FAF0CA" stroke="#1F1C1A" stroke-width="1.2" />
+              <circle cx="276" cy="59" r="3.4" fill="#F5D28A" stroke="#1F1C1A" stroke-width="1.2" class="led-pulse" />
+              <circle cx="300" cy="55" r="3.4" fill="#FAF0CA" stroke="#1F1C1A" stroke-width="1.2" />
+              <path d="M 158 53 Q 232 69 306 53" stroke="#1F1C1A" stroke-width="1.5" fill="none" />
+              <g font-family="DM Mono, monospace" font-weight="500" font-size="9" text-anchor="middle">
+                <polygon points="166,55 186,58 176,76" fill="#9E2A2B" stroke="#1F1C1A" stroke-width="1.4" /><text x="176" y="68" fill="#FAF8F4">C</text>
+                <polygon points="196,60 216,62 206,80" fill="#FAF8F4" stroke="#1F1C1A" stroke-width="1.4" /><text x="206" y="72" fill="#1F1C1A">&amp;</text>
+                <polygon points="224,62 244,62 234,80" fill="#9E2A2B" stroke="#1F1C1A" stroke-width="1.4" /><text x="234" y="73" fill="#FAF8F4">L</text>
+                <polygon points="252,61 272,58 262,76" fill="#FAF8F4" stroke="#1F1C1A" stroke-width="1.4" /><text x="262" y="69" fill="#1F1C1A">★</text>
+              </g>
+              <rect x="160" y="76" width="144" height="232" fill="#231F1D" stroke="#1F1C1A" stroke-width="2.2" />
+              <circle cx="232" cy="176" r="14" fill="#FAF8F4" stroke="#1F1C1A" stroke-width="2" />
+              <circle cx="232" cy="176" r="6" fill="#1F1C1A" />
+              <circle cx="229" cy="173" r="1.8" fill="#FFFFFF" />
+              <text x="232" y="218" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#FAF8F4">ENTER</text>
+              <ellipse cx="232" cy="272" rx="18" ry="5" fill="#FAF8F4" stroke="#1F1C1A" stroke-width="1.6" />
+              <line x1="232" y1="277" x2="232" y2="308" stroke="#FAF8F4" stroke-width="2.8" />
+              <g clip-path="url(#curtainClip)">
+                <g id="curtain-left">
+                  <path d="M 160 76 L 233 76 L 231 308 L 160 308 Z" fill="#B5383A" stroke="#1F1C1A" stroke-width="2" />
+                  <path d="M 178 76 C 176 140, 185 210, 177 308" stroke="#7A1A1A" stroke-width="2" fill="none" />
+                  <path d="M 200 76 C 204 140, 195 220, 202 308" stroke="#7A1A1A" stroke-width="2" fill="none" />
+                  <path d="M 220 76 C 218 150, 224 220, 219 308" stroke="#7A1A1A" stroke-width="2" fill="none" />
+                </g>
+                <g id="curtain-right">
+                  <path d="M 231 76 L 304 76 L 304 308 L 233 308 Z" fill="#9E2A2B" stroke="#1F1C1A" stroke-width="2" />
+                  <path d="M 248 76 C 252 140, 244 210, 250 308" stroke="#6E1616" stroke-width="2" fill="none" />
+                  <path d="M 270 76 C 266 140, 274 220, 268 308" stroke="#6E1616" stroke-width="2" fill="none" />
+                  <path d="M 289 76 C 292 150, 286 220, 290 308" stroke="#6E1616" stroke-width="2" fill="none" />
+                </g>
+              </g>
+              <line x1="154" y1="76" x2="310" y2="76" stroke="#1F1C1A" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- HARDCODED ENGLISH TITLE (no data-i18n override) -->
+          <h1 class="landing-title">C&amp;L Glamping Photo Booth</h1>
+          <p class="landing-sub">Decathlon Hsinchu · 2026.12.28–29 · Closing &amp; Launching · Y2K Night</p>
+
+          <button type="button" onclick="enterBooth()" class="btn-coral landing-cta">
+            <span data-i18n="enterBtn">進入拍貼機 / Enter Booth</span> →
+          </button>
+          <p class="privacy-note">🔒 <span data-i18n="privacyNote">照片 100% 於本機瀏覽器處理，不會上傳至任何伺服器</span></p>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- STEP 2: Frame Studio (11 Distinct Y2K Structural Themes)     -->
+      <!-- ============================================================ -->
+      <section id="step-2" class="step-section mobile-shell">
+        <div class="desktop-only" style="text-align:center;margin-bottom:6px;">
+          <h2 class="font-serif-ed" style="font-style:italic;font-size:32px;margin:0;" data-i18n="step2Title">選擇你的千禧 Y2K 相框款式</h2>
+          <p style="font-size:13px;color:var(--muted);margin:2px 0 0;" data-i18n="step2Sub">11 款零重疊配色 × 3 大 2000s 風格分支</p>
+        </div>
+
+        <!-- Zone B: Always-Visible Live Preview -->
+        <div class="mobile-zone-b studio-preview-wrap">
+          <div class="studio-preview-box">
+            <canvas id="studio-preview-canvas" width="1260" height="784"></canvas>
+          </div>
+          <div id="step2-active-frame-label" class="active-frame-label">粉紫疊窗 Y2K · Pastel Pop-Up</div>
+        </div>
+
+        <!-- Zone C: Mobile Rounded Sheet / Desktop Panel -->
+        <div class="mobile-sheet">
+          <div class="sheet-tabs">
+            <button type="button" class="sheet-tab-btn active" data-s2tab="frames" onclick="setStep2Tab('frames')">🎨 相框</button>
+            <button type="button" class="sheet-tab-btn" data-s2tab="layout" onclick="setStep2Tab('layout')">🎛 版型</button>
+            <button type="button" class="sheet-tab-btn" data-s2tab="text" onclick="setStep2Tab('text')">✏️ 文字</button>
+          </div>
+
+          <div class="mobile-sheet-scroll">
+            <!-- Pane 1: Frames -->
+            <div id="s2-pane-frames">
+              <div class="cat-bar" id="cat-bar">
+                <button type="button" class="cat-chip active" data-cat="all" onclick="setCategory('all')">全部 11</button>
+                <button type="button" class="cat-chip" data-cat="cyber" onclick="setCategory('cyber')">賽博 3</button>
+                <button type="button" class="cat-chip" data-cat="mcbling" onclick="setCategory('mcbling')">甜酷 3</button>
+                <button type="button" class="cat-chip" data-cat="web1" onclick="setCategory('web1')">Web 1.0 5</button>
+              </div>
+              <div id="theme-carousel" class="theme-grid"></div>
+            </div>
+
+            <!-- Controls Panel (Desktop: 2-col, Mobile: split by tabs) -->
+            <div class="ink-card controls-panel">
+              <div class="controls-grid">
+                <!-- Pane 3: Text -->
+                <div id="s2-pane-text" class="pane-hidden-mobile">
+                  <div class="field-group">
+                    <label class="field-label" data-i18n="greetingLbl">主標題 (Main Title)</label>
+                    <input id="input-greeting" type="text" maxlength="28" value="Closing & Launching" oninput="onTextInput()" class="text-input input-title" />
+                    <div class="preset-chips-row">
+                      <button type="button" onclick="setGreeting('Closing & Launching')" class="chip-btn">Closing &amp; Launching</button>
+                      <button type="button" onclick="setGreeting('Under the Stars')" class="chip-btn">Under the Stars</button>
+                      <button type="button" onclick="setGreeting('C&L Glamping Night')" class="chip-btn">C&amp;L Glamping Night</button>
+                      <button type="button" onclick="setGreeting('Hello 2027 ★')" class="chip-btn">Hello 2027 ★</button>
+                      <button type="button" onclick="setGreeting('Y2K Gala')" class="chip-btn">Y2K Gala</button>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" data-i18n="sublineLbl">副標題 / 日期 (Sub-line)</label>
+                    <input id="input-subline" type="text" maxlength="42" value="C&L · Decathlon Hsinchu · 2026.12.28–29" oninput="onTextInput()" class="text-input input-sub" />
+                  </div>
+                </div>
+
+                <!-- Pane 2: Layout -->
+                <div id="s2-pane-layout" class="pane-hidden-mobile">
+                  <div class="field-group">
+                    <label class="field-label" data-i18n="gridStyleLbl">右側排版</label>
+                    <div class="btn-row-3">
+                      <button type="button" data-grid="full" onclick="setGridStyle('full')" class="grid-style-btn btn-sketch btn-sm" data-i18n="layoutFull">滿版 2×2</button>
+                      <button type="button" data-grid="framed" onclick="setGridStyle('framed')" class="grid-style-btn btn-sketch btn-sm" data-i18n="layoutFramed">留白 2×2</button>
+                      <button type="button" data-grid="film" onclick="setGridStyle('film')" class="grid-style-btn btn-sketch btn-sm" data-i18n="layoutFilm">底片 3+1</button>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" data-i18n="coverShapeLbl">封面窗型</label>
+                    <div class="btn-row-3">
+                      <button type="button" data-shape="rect" onclick="setCoverShape('rect')" class="shape-btn btn-sketch btn-sm" data-i18n="shapeRect">經典方框</button>
+                      <button type="button" data-shape="arch" onclick="setCoverShape('arch')" class="shape-btn btn-sketch btn-sm" data-i18n="shapeArch">優雅拱門</button>
+                      <button type="button" data-shape="oval" onclick="setCoverShape('oval')" class="shape-btn btn-sketch btn-sm" data-i18n="shapeOval">復古橢圓</button>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" data-i18n="starDensityLbl">星星密度</label>
+                    <div class="btn-row-3">
+                      <button type="button" data-stars="low" onclick="setStarDensity('low')" class="star-btn btn-sketch btn-sm" data-i18n="starsLow">極簡留白</button>
+                      <button type="button" data-stars="med" onclick="setStarDensity('med')" class="star-btn btn-sketch btn-sm" data-i18n="starsMed">適中平衡</button>
+                      <button type="button" data-stars="high" onclick="setStarDensity('high')" class="star-btn btn-sketch btn-sm" data-i18n="starsHigh">滿天星河</button>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <button type="button" onclick="toggleDateStamp()" class="date-toggle-sync btn-sketch btn-sm">📅 '26 12 28 日期戳記</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Desktop Action Bar -->
+              <div class="desktop-action-bar">
+                <button type="button" onclick="goToStep(1)" class="btn-sketch">← <span data-i18n="backBtn">返回</span></button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" onclick="loadDemoPhotos(); goToStep(3);" class="btn-sketch" style="background:#EFECE5;">✦ <span data-i18n="demoBtn">試玩範例</span></button>
+                  <button type="button" onclick="goToStep(3)" class="btn-coral"><span data-i18n="goCameraBtn">前往拍攝</span> →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zone D: Grounded Mobile Action Bar -->
+        <div class="mobile-zone-d">
+          <button type="button" onclick="loadDemoPhotos(); goToStep(3);" class="btn-sketch btn-sm" style="min-height:44px;background:#EFECE5;">✦ 試玩</button>
+          <button type="button" onclick="goToStep(3)" class="btn-coral">前往拍攝 →</button>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- STEP 3: Capture Studio (Strict MAX_PHOTOS = 4 State Machine) -->
+      <!-- ============================================================ -->
+      <section id="step-3" class="step-section mobile-shell">
+        <div class="step3-scroll">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:700;font-size:14px;" data-i18n="step3Cap">拍攝或上傳最多 4 張照片</div>
+              <div id="slot-progress-subtitle" class="font-mono-ed" style="font-size:11px;color:var(--muted);">PROGRESS · 0 / 4</div>
+            </div>
+            <button id="demo-btn-top" type="button" onclick="loadDemoPhotos()" class="btn-sketch btn-sm" style="background:#EFECE5;">✦ <span data-i18n="loadDemoBtn">試玩範例</span></button>
+          </div>
+
+          <div class="capture-layout">
+            <div>
+              <div class="camera-stage">
+                <video id="camera-video" autoplay playsinline muted class="hidden"></video>
+                <div id="cam-guide" class="cam-hud-top hidden">
+                  <div style="display:flex;gap:6px;">
+                    <span class="hud-pill">● LIVE</span>
+                    <span id="cam-slot-badge" class="hud-pill">0 / 4</span>
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <button id="mirror-btn" type="button" onclick="toggleMirror()" class="hud-pill hud-btn">⇄</button>
+                    <button id="flip-btn" type="button" onclick="switchCamera()" class="hud-pill hud-btn">🔄</button>
+                  </div>
+                </div>
+                <div id="idle-actions" class="idle-cam-actions">
+                  <button type="button" onclick="handleTakePhotoBtn()" class="btn-sketch">📸 <span data-i18n="takePhotoBtn">開啟相機</span></button>
+                  <button type="button" onclick="triggerUpload()" class="btn-sketch">⬆️ <span data-i18n="uploadPhotoBtn">上傳照片</span></button>
+                </div>
+                <input id="file-input" type="file" accept="image/*" multiple class="hidden" onchange="handleFilesSelected(event)" />
+                <div id="countdown-overlay" class="countdown-ov hidden">
+                  <span id="countdown-hud" class="countdown-hud">連拍中 · 第 1 / 4 張</span>
+                  <span id="countdown-num" class="countdown-num">3</span>
+                </div>
+                <div id="flash-overlay" class="flash-ov hidden"></div>
+              </div>
+              <p id="camera-error-hint" style="font-size:12px;color:var(--coral-dark);text-align:center;margin:6px 0 0;min-height:16px;"></p>
+
+              <div class="shutter-deck">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <div class="cam-status-pill"><span id="cam-dot" class="cam-dot"></span><span id="cam-status" data-i18n="camOff">鏡頭關閉</span></div>
+                  <button id="shoot-one-btn" type="button" onclick="startSingleShot()" class="btn-sketch btn-sm hidden">📸 <span data-i18n="snapOneBtn">單拍</span></button>
+                  <button id="burst-btn" type="button" onclick="startBurst()" class="btn-sketch btn-sm hidden" style="background:#FDECE7;border-color:var(--coral);">⚡ <span id="burst-btn-label">連拍四張</span></button>
+                  <button id="cancel-burst-btn" type="button" onclick="stopCapture(true)" class="btn-coral btn-sm hidden" style="min-height:32px;padding:4px 12px;font-size:12px;">✕ 停止</button>
+                </div>
+                <button id="print-cta-btn" type="button" onclick="tryStartPrinting()" class="btn-coral desktop-only"><span data-i18n="printBtn">沖印卡片</span> →</button>
+              </div>
+            </div>
+
+            <div class="ink-card desktop-only" style="padding:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="font-mono-ed" style="font-size:10px;color:var(--muted);">LIVE PREVIEW</span>
+                <button type="button" onclick="goToStep(2)" style="background:none;border:none;color:var(--coral);font-size:11px;text-decoration:underline;cursor:pointer;">更換相框</button>
+              </div>
+              <div style="position:relative;width:100%;aspect-ratio:1800/1120;border:1px solid rgba(31,28,26,0.25);border-radius:6px;overflow:hidden;background:#FFF;">
+                <canvas id="capture-thumb-canvas" width="420" height="261" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+              </div>
+              <div id="capture-theme-name" style="font-size:12px;font-weight:700;text-align:center;margin-top:6px;"></div>
+            </div>
+          </div>
+
+          <div class="ink-card slots-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <strong style="font-size:13px;" data-i18n="slotTitle">4 格底片管理（點一下設為 ★ 封面）</strong>
+                <span id="slot-count-pill" class="font-mono-ed" style="font-size:10px;background:#EFECE5;border:1px solid rgba(31,28,26,0.3);border-radius:9999px;padding:2px 8px;">0 / 4</span>
+              </div>
+              <button id="clear-btn" type="button" onclick="clearPhotos()" style="background:none;border:none;color:var(--coral-dark);font-size:12px;cursor:pointer;text-decoration:underline;" data-i18n="clearBtn">清除重拍</button>
+            </div>
+            <div class="filter-scroll-row">
+              <button type="button" data-filter="bw" onclick="setFilter('bw')" class="filter-pill btn-sketch btn-sm" data-i18n="f_bw">銀鹽黑白</button>
+              <button type="button" data-filter="cool_y2k" onclick="setFilter('cool_y2k')" class="filter-pill btn-sketch btn-sm" data-i18n="f_cool">千禧冷銀</button>
+              <button type="button" data-filter="warm_film" onclick="setFilter('warm_film')" class="filter-pill btn-sketch btn-sm" data-i18n="f_warm">暖棕復古</button>
+              <button type="button" data-filter="soft_matte" onclick="setFilter('soft_matte')" class="filter-pill btn-sketch btn-sm" data-i18n="f_soft">柔霧底片</button>
+              <button type="button" data-filter="flash_color" onclick="setFilter('flash_color')" class="filter-pill btn-sketch btn-sm" data-i18n="f_flash">原色直閃</button>
+            </div>
+            <div id="slots-grid" class="slots-grid"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--paper-dot);flex-wrap:wrap;">
+              <button type="button" onclick="toggleDateStamp()" class="date-toggle-sync btn-sketch btn-sm">📅 '26 12 28</button>
+              <span id="fill-hint" style="font-size:11px;color:var(--muted);"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-zone-d">
+          <button type="button" onclick="goToStep(2)" class="btn-sketch btn-sm" style="min-height:44px;">‹ 相框</button>
+          <button id="print-cta-mobile" type="button" onclick="tryStartPrinting()" class="btn-coral">沖印卡片 →</button>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- STEP 4: Retro Printer Developing Animation                   -->
+      <!-- ============================================================ -->
+      <section id="step-4" class="step-section mobile-shell">
+        <div class="step4-scroll">
+          <div class="printer-wrap" style="width:100%;">
+            <div style="width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="led-pulse" style="width:12px;height:12px;border-radius:50%;background:var(--coral);border:1.5px solid var(--ink);"></span>
+                <span class="font-display" style="font-weight:700;font-size:24px;">PRINTING...</span>
+              </div>
+              <button type="button" onclick="skipDevelop()" class="btn-coral desktop-only" data-i18n="developNowBtn">立即顯影</button>
+            </div>
+            <div class="printer-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:0 4px;">
+                <span class="font-mono-ed" style="font-size:10px;color:var(--muted);">C&amp;L LAB · Y2K ARCHIVAL PRINT</span>
+                <div style="display:flex;gap:5px;">
+                  <span class="led-pulse" style="width:10px;height:10px;border-radius:50%;background:#7AFFA6;border:1px solid var(--ink);"></span>
+                  <span style="width:10px;height:10px;border-radius:50%;background:#FFE600;border:1px solid var(--ink);"></span>
+                </div>
+              </div>
+              <div class="printer-slot-bar"></div>
+              <div class="printer-mask">
+                <div id="eject-card" class="eject-card">
+                  <canvas id="printer-canvas" width="900" height="560"></canvas>
+                </div>
+              </div>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:12px;" data-i18n="printingHint">銀鹽相紙顯影中… 點擊按鈕即可立即完成</p>
+          </div>
+        </div>
+        <div class="mobile-zone-d">
+          <button type="button" onclick="skipDevelop()" class="btn-coral" data-i18n="developNowBtn">立即顯影 / Develop Now</button>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- STEP 5: Final Card, Lightbox Save & 3 High-Res Exports       -->
+      <!-- ============================================================ -->
+      <section id="step-5" class="step-section mobile-shell">
+        <div class="desktop-only" style="text-align:center;margin-bottom:10px;">
+          <h2 class="font-serif-ed" style="font-style:italic;font-size:32px;margin:0;" data-i18n="step5Title">你的千禧 Y2K 紀念卡完成囉！</h2>
+        </div>
+
+        <!-- Zone B: Final Preview Canvas (tap to open Lightbox) -->
+        <div class="mobile-zone-b">
+          <div class="final-card-wrap">
+            <div id="final-card-tilt" class="final-card-inner" onclick="openFinalLightbox()" role="button" tabindex="0" aria-label="Tap to enlarge and save">
+              <canvas id="final-canvas" width="1800" height="1120"></canvas>
+            </div>
+          </div>
+          <div class="active-frame-label">👆 點擊卡片放大（iPhone / LINE 長按儲存）</div>
+        </div>
+
+        <!-- Zone C: Exports & Live Re-Style -->
+        <div class="mobile-sheet">
+          <div class="sheet-tabs">
+            <button type="button" class="sheet-tab-btn active" data-s5tab="export" onclick="setStep5Tab('export')">⬇ 下載</button>
+            <button type="button" class="sheet-tab-btn" data-s5tab="theme" onclick="setStep5Tab('theme')">🎨 相框</button>
+            <button type="button" class="sheet-tab-btn" data-s5tab="style" onclick="setStep5Tab('style')">🎛 版型</button>
+          </div>
+
+          <div class="mobile-sheet-scroll">
+            <div id="s5-pane-export">
+              <div class="export-grid">
+                <button type="button" onclick="downloadBifold()" class="export-tile primary">
+                  <div class="export-tile-left"><span class="export-tile-icon">🃏</span><span class="export-tile-title">對折紀念卡</span></div>
+                  <span class="export-tile-size">1800×1120</span>
+                </button>
+                <button type="button" onclick="downloadStrip()" class="export-tile">
+                  <div class="export-tile-left"><span class="export-tile-icon">🎞</span><span class="export-tile-title">四格拍貼條</span></div>
+                  <span class="export-tile-size">720×2160</span>
+                </button>
+                <button type="button" onclick="downloadStory()" class="export-tile">
+                  <div class="export-tile-left"><span class="export-tile-icon">📱</span><span class="export-tile-title">IG 限動版</span></div>
+                  <span class="export-tile-size">1080×1920</span>
+                </button>
+              </div>
+              <div class="desktop-only" style="display:flex;justify-content:center;gap:10px;margin-top:12px;">
+                <button type="button" onclick="openFinalLightbox()" class="btn-sketch">🔍 放大預覽</button>
+                <button type="button" onclick="shareCard()" class="btn-sketch">📤 分享</button>
+                <button type="button" onclick="startNewSession()" class="btn-sketch">↺ 再拍一組</button>
+              </div>
+            </div>
+
+            <div id="s5-pane-theme" class="pane-hidden-mobile" style="margin-top:14px;">
+              <div class="field-label">⚡ 即時切換相框（免重拍）</div>
+              <div id="final-themes" class="filter-scroll-row" style="padding:4px 0;"></div>
+            </div>
+
+            <div id="s5-pane-style" class="pane-hidden-mobile" style="margin-top:12px;">
+              <div class="ink-card controls-panel">
+                <div class="controls-grid">
+                  <div>
+                    <div class="field-group">
+                      <label class="field-label">底片濾鏡</label>
+                      <div class="filter-scroll-row">
+                        <button type="button" data-filter="bw" onclick="setFilter('bw')" class="filter-pill btn-sketch btn-sm">銀鹽黑白</button>
+                        <button type="button" data-filter="cool_y2k" onclick="setFilter('cool_y2k')" class="filter-pill btn-sketch btn-sm">千禧冷銀</button>
+                        <button type="button" data-filter="warm_film" onclick="setFilter('warm_film')" class="filter-pill btn-sketch btn-sm">暖棕復古</button>
+                        <button type="button" data-filter="soft_matte" onclick="setFilter('soft_matte')" class="filter-pill btn-sketch btn-sm">柔霧底片</button>
+                        <button type="button" data-filter="flash_color" onclick="setFilter('flash_color')" class="filter-pill btn-sketch btn-sm">原色直閃</button>
+                      </div>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label">右側排版</label>
+                      <div class="btn-row-3">
+                        <button type="button" data-grid="full" onclick="setGridStyle('full')" class="grid-style-btn btn-sketch btn-sm">滿版</button>
+                        <button type="button" data-grid="framed" onclick="setGridStyle('framed')" class="grid-style-btn btn-sketch btn-sm">留白</button>
+                        <button type="button" data-grid="film" onclick="setGridStyle('film')" class="grid-style-btn btn-sketch btn-sm">3+1</button>
+                      </div>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label">封面窗型</label>
+                      <div class="btn-row-3">
+                        <button type="button" data-shape="rect" onclick="setCoverShape('rect')" class="shape-btn btn-sketch btn-sm">方框</button>
+                        <button type="button" data-shape="arch" onclick="setCoverShape('arch')" class="shape-btn btn-sketch btn-sm">拱門</button>
+                        <button type="button" data-shape="oval" onclick="setCoverShape('oval')" class="shape-btn btn-sketch btn-sm">橢圓</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="field-group">
+                      <label class="field-label">文字微調</label>
+                      <input id="final-greeting" type="text" maxlength="28" oninput="syncFromFinal()" class="text-input input-title" style="margin-bottom:8px;" />
+                      <input id="final-subline" type="text" maxlength="42" oninput="syncFromFinal()" class="text-input input-sub" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label">封面主圖 (Cover)</label>
+                      <div id="final-covers" style="display:flex;gap:6px;"></div>
+                    </div>
+                    <div class="field-group">
+                      <button type="button" onclick="toggleDateStamp()" class="date-toggle-sync btn-sketch btn-sm">📅 '26 12 28 日期戳記</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-zone-d">
+          <button type="button" onclick="startNewSession()" class="btn-sketch btn-sm" style="min-height:44px;">↺ 再拍</button>
+          <button type="button" onclick="openFinalLightbox()" class="btn-coral">放大長按儲存</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">C&amp;L 2026 · Decathlon Hsinchu Store · Closing &amp; Launching · 2026.12.28–12.29</footer>
+  </div>
+
+  <!-- Save Image Lightbox Modal (for iOS Safari & LINE WebView) -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" onclick="if(event.target===this)closeLightbox()">
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <strong id="lightbox-title" style="font-size:14px;">儲存圖片 / Save Image</strong>
+        <button type="button" onclick="closeLightbox()" class="btn-sketch btn-sm">✕</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" alt="C&L Y2K Keepsake" />
+      </div>
+      <div class="lightbox-tip">📱 長按圖片 → 加入照片 / Save to Photos</div>
+      <div class="lightbox-actions">
+        <a id="lightbox-dl-link" href="#" download="C&L-2026.png" class="btn-coral" style="min-height:40px;font-size:13px;padding:6px 18px;text-decoration:none;">⬇ 直接下載 / Download</a>
+        <button type="button" onclick="closeLightbox()" class="btn-sketch btn-sm" style="min-height:40px;">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent History Drawer -->
+  <div id="history-drawer" class="modal-backdrop drawer-backdrop hidden" onclick="if(event.target===this)closeHistoryDrawer()">
+    <div class="drawer-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:2px dashed var(--paper-dot);">
+        <strong style="font-size:15px;">🗂 本次紀錄 / Recent</strong>
+        <button type="button" onclick="closeHistoryDrawer()" class="btn-sketch btn-sm">✕</button>
+      </div>
+      <div id="history-list" class="drawer-list"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:2px dashed var(--paper-dot);">
+        <span style="font-size:11px;color:var(--muted);">最多保存 8 張</span>
+        <button type="button" onclick="clearHistory()" style="background:none;border:none;color:var(--coral-dark);font-size:12px;cursor:pointer;text-decoration:underline;">清空紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-msg ink-card"></div>
+
+  <!-- Hidden High-Res Export Canvases -->
+  <canvas id="strip-canvas" width="720" height="2160" class="hidden"></canvas>
+  <canvas id="story-canvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & 11 ZERO-OVERLAP 2000s Y2K STRUCTURAL THEMES
+    // =========================================================================
+    const MAX_PHOTOS = 4;
+    const isIOSOrInApp = /iP(hone|ad|od)|LINE\//i.test(navigator.userAgent || '');
+
+    const THEMES = [
+      // Cyber Y2K (3)
+      { id: 'decathlon_cyber', cat: 'cyber',   name: '迪卡儂電馭藍銀', en: 'Decathlon Cyber',  bg: '#2B38B5', accent: '#7AFFA6', accent2: '#D8E3FF', ink: '#FFFFFF', seed: 11 },
+      { id: 'chrome_matrix',   cat: 'cyber',   name: '液態酸綠矩陣',   en: 'Chrome Matrix',    bg: '#0A0D10', accent: '#CCFF00', accent2: '#C8D0D8', ink: '#F2F7F0', seed: 22 },
+      { id: 'ice_liquid',      cat: 'cyber',   name: '冰藍液態果凍',   en: 'Ice Jelly PVC',    bg: '#E3F1F8', accent: '#0D5C6E', accent2: '#FFFFFF', ink: '#0A3B47', seed: 33 },
+      // McBling / Pop (3)
+      { id: 'mcbling_barbie',  cat: 'mcbling', name: '芭比甜酷蝶影',   en: 'McBling Barbie',   bg: '#FF1F8F', accent: '#FFF0F7', accent2: '#FFE66D', ink: '#FFFFFF', seed: 44 },
+      { id: 'sunset_flame',    cat: 'mcbling', name: '落日烈焰部落',   en: 'Sunset Flame',     bg: '#FF4E00', accent: '#FAF0DC', accent2: '#1A1412', ink: '#FFFFFF', seed: 55 },
+      { id: 'pearl_flipphone', cat: 'mcbling', name: '珍珠翻蓋手機',   en: 'Pearl Keitai',     bg: '#F3E6D8', accent: '#C68B79', accent2: '#F5B86E', ink: '#4A2E27', seed: 66 },
+      // Web 1.0 (5)
+      { id: 'pastel_popup',    cat: 'web1',    name: '粉紫疊窗 Y2K',   en: 'Pastel Pop-Up',    bg: '#F9E8FF', accent: '#F29BE6', accent2: '#A9F5F2', ink: '#1F1C1A', seed: 77 },
+      { id: 'win98_chrome',    cat: 'web1',    name: '液態鍍鉻 98',    en: 'Win98 Chrome',     bg: '#C0C0C0', accent: '#1E6BFF', accent2: '#FFE600', ink: '#111111', seed: 88 },
+      { id: 'yahoo_im',        cat: 'web1',    name: '即時通 叮咚！',  en: 'Yahoo! IM',        bg: '#4A0080', accent: '#FFD400', accent2: '#44FF55', ink: '#FFFFFF', seed: 99 },
+      { id: 'wretch_blog',     cat: 'web1',    name: '無名小站相簿',   en: 'Wretch Album',     bg: '#E4F6EC', accent: '#E63B66', accent2: '#FFDE6A', ink: '#2B2427', seed: 111 },
+      { id: 'classic_fb',      cat: 'web1',    name: '復古動態牆',     en: 'Classic Wall',     bg: '#F2F4F7', accent: '#3B5998', accent2: '#8B9DC3', ink: '#1D2129', seed: 122 }
+    ];
+
+    const state = {
+      step: 1,
+      lang: 'zh',
+      soundOn: false,
+      category: 'all',
+      themeId: 'pastel_popup',
+      greeting: 'Closing & Launching',
+      subline: 'C&L · Decathlon Hsinchu · 2026.12.28–29',
+      gridStyle: 'full',
+      coverShape: 'rect',
+      starDensity: 'med',
+      filter: 'bw',
+      dateStamp: true,
+      photos: [],
+      coverIndex: 0,
+      stream: null,
+      facingMode: 'user',
+      mirror: true,
+      developTimer: null,
+      history: [],
+      s2Tab: 'frames',
+      s5Tab: 'export'
+    };
+
+    const captureState = { isBusy: false, burstActive: false, runId: 0, activeTimeout: null };
+    const imageCache = new Map();
+    const demoImages = [];
+
+    const I18N = {
+      zh: {
+        backShort: '返回', enterBtn: '進入拍貼機 / Enter Booth',
+        privacyNote: '照片 100% 於本機瀏覽器處理，不會上傳至任何伺服器',
+        step2Title: '選擇你的千禧 Y2K 相框款式', step2Sub: '11 款零重疊配色 × 3 大 2000s 風格分支',
+        greetingLbl: '主標題 (Main Title)', sublineLbl: '副標題 / 日期 (Sub-line)',
+        gridStyleLbl: '右側排版', layoutFull: '滿版 2×2', layoutFramed: '留白 2×2', layoutFilm: '底片 3+1',
+        coverShapeLbl: '封面窗型', shapeRect: '經典方框', shapeArch: '優雅拱門', shapeOval: '復古橢圓',
+        starDensityLbl: '星星密度', starsLow: '極簡留白', starsMed: '適中平衡', starsHigh: '滿天星河',
+        backBtn: '返回', demoBtn: '試玩範例', goCameraBtn: '前往拍攝',
+        step3Cap: '拍攝或上傳最多 4 張照片', loadDemoBtn: '試玩範例',
+        takePhotoBtn: '開啟相機', uploadPhotoBtn: '上傳照片', camOff: '鏡頭關閉',
+        snapOneBtn: '單拍', printBtn: '沖印卡片', slotTitle: '4 格底片管理（點一下設為 ★ 封面）',
+        f_bw: '銀鹽黑白', f_cool: '千禧冷銀', f_warm: '暖棕復古', f_soft: '柔霧底片', f_flash: '原色直閃',
+        clearBtn: '清除重拍', developNowBtn: '立即顯影', printingHint: '銀鹽相紙顯影中… 點擊按鈕即可立即完成',
+        step5Title: '你的千禧 Y2K 紀念卡完成囉！'
+      },
+      en: {
+        backShort: 'Back', enterBtn: 'Enter Booth',
+        privacyNote: '100% local processing · zero uploads to any server',
+        step2Title: 'Pick Your Y2K Frame', step2Sub: '11 distinct palettes × 3 authentic 2000s branches',
+        greetingLbl: 'Main Title', sublineLbl: 'Subtitle / Date',
+        gridStyleLbl: 'Right Layout', layoutFull: 'Full 2×2', layoutFramed: 'Framed 2×2', layoutFilm: 'Film 3+1',
+        coverShapeLbl: 'Cover Window', shapeRect: 'Rect', shapeArch: 'Arch', shapeOval: 'Oval',
+        starDensityLbl: 'Star Density', starsLow: 'Low', starsMed: 'Med', starsHigh: 'High',
+        backBtn: 'Back', demoBtn: 'Try Demo', goCameraBtn: 'Camera',
+        step3Cap: 'Capture or upload up to 4 photos', loadDemoBtn: 'Try Demo',
+        takePhotoBtn: 'Open Camera', uploadPhotoBtn: 'Upload', camOff: 'Camera off',
+        snapOneBtn: 'Shoot 1', printBtn: 'Print Card', slotTitle: '4-Slot Strip (Tap to set ★ Cover)',
+        f_bw: 'Silver B&W', f_cool: 'Cool Y2K', f_warm: 'Warm Film', f_soft: 'Soft Matte', f_flash: 'Flash Color',
+        clearBtn: 'Clear All', developNowBtn: 'Develop Now', printingHint: 'Developing… tap button to finish now',
+        step5Title: 'Your Y2K Keepsake is Ready!'
+      }
+    };
+
+    const STEP_LABELS_ZH = { 2: '2/5 選相框', 3: '3/5 拍 4 張', 4: '4/5 顯影中', 5: '5/5 完成' };
+    const STEP_LABELS_EN = { 2: '2/5 Frame', 3: '3/5 Capture', 4: '4/5 Print', 5: '5/5 Done' };
+
+    // =========================================================================
+    // 2. SAFE CANVAS UTILITIES (ZERO ctx.roundRect)
+    // =========================================================================
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function safeRoundRect(ctx, x, y, w, h, r) {
+      let tl = 0, tr = 0, br = 0, bl = 0;
+      if (Array.isArray(r)) {
+        tl = r[0] || 0; tr = r[1] || 0; br = r[2] || 0; bl = r[3] || 0;
+      } else {
+        tl = tr = br = bl = Math.max(0, r || 0);
+      }
+      const m = Math.min(Math.abs(w), Math.abs(h)) / 2;
+      tl = Math.min(tl, m); tr = Math.min(tr, m); br = Math.min(br, m); bl = Math.min(bl, m);
+      ctx.beginPath();
+      ctx.moveTo(x + tl, y);
+      ctx.lineTo(x + w - tr, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + tr);
+      ctx.lineTo(x + w, y + h - br);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+      ctx.lineTo(x + bl, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - bl);
+      ctx.lineTo(x, y + tl);
+      ctx.quadraticCurveTo(x, y, x + tl, y);
+      ctx.closePath();
+    }
+
+    function traceWindowShape(ctx, x, y, w, h, shape, rad) {
+      if (shape === 'arch') {
+        safeRoundRect(ctx, x, y, w, h, [w * 0.48, w * 0.48, rad, rad]);
+      } else if (shape === 'oval') {
+        ctx.beginPath();
+        ctx.ellipse(x + w / 2, y + h / 2, w * 0.49, h * 0.5, 0, 0, Math.PI * 2);
+      } else if (shape === 'chamfer') {
+        const c = Math.min(w, h) * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(x + c, y); ctx.lineTo(x + w - c, y);
+        ctx.lineTo(x + w, y + c); ctx.lineTo(x + w, y + h - c);
+        ctx.lineTo(x + w - c, y + h); ctx.lineTo(x + c, y + h);
+        ctx.lineTo(x, y + h - c); ctx.lineTo(x, y + c);
+        ctx.closePath();
+      } else {
+        safeRoundRect(ctx, x, y, w, h, rad);
+      }
+    }
+
+    function drawStar4(ctx, x, y, r, fill, stroke, lw) {
+      ctx.save(); ctx.translate(x, y);
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.18;
+        const a = (i * Math.PI) / 4 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1.5; ctx.stroke(); }
+      ctx.restore();
+    }
+
+    function drawOrbitEllipse(ctx, cx, cy, rx, ry, rot, color, lw, dashed) {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+      ctx.strokeStyle = color; ctx.lineWidth = lw;
+      if (dashed) ctx.setLineDash([lw * 3, lw * 3.5]);
+      ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBarcode(ctx, x, y, w, h, color, seed) {
+      const rnd = mulberry32(seed || 2026);
+      ctx.save(); ctx.fillStyle = color;
+      let cx = x;
+      while (cx < x + w - 2) {
+        const bw = Math.max(1.2, (rnd() * 3.2 + 1) * (w / 140));
+        if (rnd() > 0.28) ctx.fillRect(cx, y, bw, h);
+        cx += bw + (rnd() * 2.8 + 1.2) * (w / 140);
+      }
+      ctx.restore();
+    }
+
+    function drawPixelHeart(ctx, x, y, px, fill, stripe) {
+      const map = [
+        '.11.11.',
+        '1111111',
+        '1111111',
+        '.11111.',
+        '..111..',
+        '...1...'
+      ];
+      map.forEach((row, r) => {
+        for (let c = 0; c < row.length; c++) {
+          if (row[c] === '1') {
+            ctx.fillStyle = (stripe && r % 2 === 1) ? stripe : fill;
+            ctx.fillRect(x + c * px, y + r * px, px + 0.4, px + 0.4);
+          }
+        }
+      });
+    }
+
+    function draw3DChromeText(ctx, text, cx, cy, maxW, baseSize, s) {
+      let sz = baseSize;
+      ctx.font = `800 ${sz}px "Syne", "Space Grotesk", "Noto Sans TC", sans-serif`;
+      while (ctx.measureText(text).width > maxW && sz > 18 * s) {
+        sz -= 2 * s;
+        ctx.font = `800 ${sz}px "Syne", "Space Grotesk", "Noto Sans TC", sans-serif`;
+      }
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      // 3D extrusion
+      for (let d = 5; d >= 1; d--) {
+        ctx.fillStyle = '#2B38B5';
+        ctx.fillText(text, cx + d * 1.6 * s, cy + d * 1.8 * s);
+      }
+      ctx.lineWidth = Math.max(2, 5 * s);
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.strokeText(text, cx, cy);
+      const grad = ctx.createLinearGradient(cx, cy - sz * 0.5, cx, cy + sz * 0.5);
+      grad.addColorStop(0, '#FFFFFF');
+      grad.addColorStop(0.28, '#9CE5FF');
+      grad.addColorStop(0.5, '#F9A8FF');
+      grad.addColorStop(0.75, '#4A6BFF');
+      grad.addColorStop(1, '#E8F4FF');
+      ctx.fillStyle = grad;
+      ctx.fillText(text, cx, cy);
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    function drawBubbleTitle(ctx, text, cx, cy, maxW, baseSize, fill, stroke, s) {
+      let sz = baseSize;
+      ctx.font = `800 ${sz}px "Syne", "Space Grotesk", "Noto Sans TC", sans-serif`;
+      while (ctx.measureText(text).width > maxW && sz > 18 * s) {
+        sz -= 2 * s;
+        ctx.font = `800 ${sz}px "Syne", "Space Grotesk", "Noto Sans TC", sans-serif`;
+      }
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.fillStyle = stroke;
+      ctx.fillText(text, cx + 4 * s, cy + 5 * s);
+      ctx.lineWidth = Math.max(2, 8 * s);
+      ctx.strokeStyle = stroke;
+      ctx.strokeText(text, cx, cy);
+      ctx.fillStyle = fill;
+      ctx.fillText(text, cx, cy);
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    // =========================================================================
+    // 3. SYNCHRONOUS DRAWABLE DEMO PORTRAITS (NEVER BLANK!)
+    // =========================================================================
+    function drawSilhouette(g, cx, cy, s) {
+      g.save(); g.translate(cx, cy); g.scale(s, s);
+      g.fillStyle = '#151316';
+      g.beginPath(); g.ellipse(0, 152, 118, 116, 0, Math.PI, 0); g.lineTo(118, 280); g.lineTo(-118, 280); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(255,250,242,0.34)'; g.lineWidth = 4; g.stroke();
+      const fg = g.createRadialGradient(-18, -32, 8, 0, -10, 96);
+      fg.addColorStop(0, '#E6E1DA'); fg.addColorStop(0.65, '#8F8985'); fg.addColorStop(1, '#2B282A');
+      g.fillStyle = fg; g.beginPath(); g.ellipse(0, -12, 74, 86, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#141214';
+      g.beginPath(); g.arc(0, -44, 82, Math.PI * 0.94, Math.PI * 0.06);
+      g.lineTo(86, 46); g.quadraticCurveTo(68, 20, 62, -20); g.quadraticCurveTo(0, -68, -62, -20); g.quadraticCurveTo(-68, 20, -86, 46); g.closePath(); g.fill();
+      g.restore();
+    }
+
+    function generateEditorialDemoPhotos() {
+      const modes = ['sunglasses', 'peace', 'toast', 'star'];
+      modes.forEach((mode, idx) => {
+        const c = document.createElement('canvas');
+        c.width = 640; c.height = 640;
+        const g = c.getContext('2d');
+        const rnd = mulberry32(8200 + idx * 149);
+
+        const bg = g.createRadialGradient(320, 240, 20, 320, 320, 480);
+        bg.addColorStop(0, '#625E61'); bg.addColorStop(0.55, '#2A272A'); bg.addColorStop(1, '#0F0E10');
+        g.fillStyle = bg; g.fillRect(0, 0, 640, 640);
+
+        for (let i = 0; i < 14; i++) {
+          const bx = 30 + rnd() * 580, by = 30 + rnd() * 480, br = 14 + rnd() * 44;
+          const b = g.createRadialGradient(bx, by, 0, bx, by, br);
+          b.addColorStop(0, `rgba(255,252,246,${(0.08 + rnd() * 0.14).toFixed(2)})`);
+          b.addColorStop(1, 'rgba(255,252,246,0)');
+          g.fillStyle = b; g.beginPath(); g.arc(bx, by, br, 0, Math.PI * 2); g.fill();
+        }
+
+        if (mode === 'sunglasses') {
+          drawSilhouette(g, 320, 390, 1.02);
+          g.fillStyle = 'rgba(20,18,22,0.9)'; g.strokeStyle = '#EAE6E0'; g.lineWidth = 3;
+          safeRoundRect(g, 218, 288, 86, 44, 12); g.fill(); g.stroke();
+          safeRoundRect(g, 336, 288, 86, 44, 12); g.fill(); g.stroke();
+          g.beginPath(); g.moveTo(304, 304); g.lineTo(336, 304); g.stroke();
+          drawStar4(g, 236, 302, 22, '#FFFFFF');
+        } else if (mode === 'peace') {
+          drawSilhouette(g, 320, 398, 0.98);
+          g.fillStyle = '#CFCBC4'; g.strokeStyle = '#242124'; g.lineWidth = 3;
+          [194, 446].forEach((hx, hi) => {
+            g.save(); g.translate(hx, 328); g.rotate(hi === 0 ? -0.22 : 0.22);
+            safeRoundRect(g, -16, -50, 14, 54, 7); g.fill(); g.stroke();
+            safeRoundRect(g, 2, -46, 14, 50, 7); g.fill(); g.stroke();
+            safeRoundRect(g, -19, -4, 38, 36, 12); g.fill(); g.stroke();
+            g.restore();
+          });
+          drawStar4(g, 430, 186, 28, '#FFFFFF');
+        } else if (mode === 'toast') {
+          drawSilhouette(g, 220, 412, 0.8);
+          drawSilhouette(g, 424, 416, 0.78);
+          g.strokeStyle = '#F7F2E8'; g.lineWidth = 3.2; g.fillStyle = 'rgba(255,250,240,0.22)';
+          g.beginPath(); g.moveTo(284, 224); g.quadraticCurveTo(320, 276, 356, 224); g.closePath(); g.fill(); g.stroke();
+          g.beginPath(); g.moveTo(320, 254); g.lineTo(320, 344); g.stroke();
+          g.beginPath(); g.moveTo(296, 344); g.lineTo(344, 344); g.stroke();
+          drawStar4(g, 320, 198, 32, '#FFFFFF');
+        } else {
+          drawSilhouette(g, 320, 396, 0.98);
+          drawStar4(g, 320, 126, 36, '#FFFFFF');
+          drawStar4(g, 232, 190, 22, '#FFFFFF');
+          drawStar4(g, 408, 200, 18, '#FFFFFF');
+          g.fillStyle = '#FFFFFF';
+          safeRoundRect(g, 218, 294, 90, 40, 18); g.fill();
+          safeRoundRect(g, 332, 294, 90, 40, 18); g.fill();
+          g.fillStyle = '#181619';
+          safeRoundRect(g, 226, 300, 74, 28, 13); g.fill();
+          safeRoundRect(g, 340, 300, 74, 28, 13); g.fill();
+        }
+
+        const vig = g.createRadialGradient(320, 320, 180, 320, 320, 460);
+        vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(10,9,11,0.48)');
+        g.fillStyle = vig; g.fillRect(0, 0, 640, 640);
+
+        let url = '';
+        try { url = c.toDataURL('image/jpeg', 0.88); } catch (e) {}
+        demoImages[idx] = { canvas: c, url };
+      });
+    }
+
+    function getImageForUrl(url) {
+      if (!url) return null;
+      if (imageCache.has(url)) {
+        const cached = imageCache.get(url);
+        return (cached.complete && cached.naturalWidth > 0) ? cached : null;
+      }
+      const img = new Image();
+      img.onload = () => renderAllVisibleCanvases();
+      img.src = url;
+      imageCache.set(url, img);
+      return (img.complete && img.naturalWidth > 0) ? img : null;
+    }
+
+    // Synchronous drawable source: returns <canvas> for demo, decoded <img> for uploads
+    function getPhotoImgForSlot(i, isPreview) {
+      if (state.photos.length > 0) {
+        const slot = state.photos[i % state.photos.length];
+        if (slot && slot.startsWith('demo:')) {
+          const idx = Number(slot.split(':')[1]) || 0;
+          return demoImages[idx] ? demoImages[idx].canvas : null;
+        }
+        const img = getImageForUrl(slot);
+        if (img) return img;
+      }
+      if (isPreview || state.photos.length === 0) {
+        return demoImages[i % demoImages.length] ? demoImages[i % demoImages.length].canvas : null;
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 4. SAFARI-SAFE PIXEL FILTERS & COVER CROP
+    // =========================================================================
+    function applyPixelFilter(ctx, w, h, filter) {
+      if (filter === 'flash_color' || w < 1 || h < 1) return;
+      try {
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          if (filter === 'bw') {
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            const c = Math.max(12, Math.min(250, (lum - 128) * 1.18 + 130));
+            d[i] = d[i + 1] = d[i + 2] = c;
+          } else if (filter === 'cool_y2k') {
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            const c = Math.max(10, Math.min(252, (lum - 128) * 1.22 + 134));
+            d[i] = Math.max(0, c - 10); d[i + 1] = c; d[i + 2] = Math.min(255, c + 16);
+          } else if (filter === 'warm_film') {
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            const c = Math.max(14, Math.min(248, (lum - 128) * 1.1 + 128));
+            d[i] = Math.min(255, c + 16); d[i + 1] = Math.max(0, c + 2); d[i + 2] = Math.max(0, c - 20);
+          } else if (filter === 'soft_matte') {
+            d[i] = Math.max(0, Math.min(255, r * 0.92 + 26));
+            d[i + 1] = Math.max(0, Math.min(255, g * 0.89 + 22));
+            d[i + 2] = Math.max(0, Math.min(255, b * 0.94 + 26));
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      } catch (e) {}
+    }
+
+    function drawCoverCrop(ctx, src, x, y, w, h, filter, shape, radius) {
+      if (!src) return;
+      const sw0 = src.naturalWidth || src.width || 0;
+      const sh0 = src.naturalHeight || src.height || 0;
+      if (sw0 < 1 || sh0 < 1 || w < 1 || h < 1) return;
+
+      const off = document.createElement('canvas');
+      off.width = Math.max(1, Math.round(w));
+      off.height = Math.max(1, Math.round(h));
+      const octx = off.getContext('2d');
+      const ir = sw0 / sh0, tr = w / h;
+      let sx = 0, sy = 0, sw = sw0, sh = sh0;
+      if (ir > tr) { sw = sh0 * tr; sx = (sw0 - sw) / 2; }
+      else { sh = sw0 / tr; sy = (sh0 - sh) / 2; }
+      try { octx.drawImage(src, sx, sy, sw, sh, 0, 0, off.width, off.height); } catch (e) { return; }
+      applyPixelFilter(octx, off.width, off.height, filter);
+
+      ctx.save();
+      traceWindowShape(ctx, x, y, w, h, shape || 'rect', radius || 0);
+      ctx.clip();
+      ctx.drawImage(off, x, y, w, h);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 5. ALL 11 DISTINCT 2000s Y2K LEFT-PANEL STRUCTURAL RENDERERS
+    // =========================================================================
+    function renderLeft_pastelPopup(ctx, w, h, s, coverImg, t) {
+      ctx.fillStyle = '#F9E8FF'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(201,160,235,0.45)'; ctx.lineWidth = 1.2 * s;
+      for (let gx = 0; gx < w; gx += 42 * s) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+      for (let gy = 0; gy < h; gy += 42 * s) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+      // Cyan cyber grid backdrop window
+      ctx.fillStyle = '#A9F5F2'; ctx.fillRect(210 * s, 96 * s, 560 * s, 320 * s);
+      ctx.strokeStyle = '#1F1C1A'; ctx.lineWidth = 2.2 * s; ctx.strokeRect(210 * s, 96 * s, 560 * s, 320 * s);
+      for (let gx = 210 * s; gx < 770 * s; gx += 56 * s) { ctx.beginPath(); ctx.moveTo(gx, 96 * s); ctx.lineTo(gx, 416 * s); ctx.stroke(); }
+      for (let gy = 96 * s; gy < 416 * s; gy += 53 * s) { ctx.beginPath(); ctx.moveTo(210 * s, gy); ctx.lineTo(770 * s, gy); ctx.stroke(); }
+
+      // Stacked cascading pink-header pop-up windows
+      for (let i = 4; i >= 1; i--) {
+        const ox = 152 * s + i * 18 * s, oy = 180 * s - i * 16 * s;
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(ox, oy, 500 * s, 520 * s);
+        ctx.fillStyle = '#F29BE6'; ctx.fillRect(ox, oy, 500 * s, 46 * s);
+        ctx.strokeStyle = '#1F1C1A'; ctx.lineWidth = 2.4 * s; ctx.strokeRect(ox, oy, 500 * s, 520 * s);
+      }
+      // Front pop-up window
+      const wx = 152 * s, wy = 180 * s, ww = 500 * s, wh = 520 * s;
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(wx, wy, ww, wh);
+      ctx.fillStyle = '#F29BE6'; ctx.fillRect(wx, wy, ww, 50 * s);
+      ctx.strokeStyle = '#1F1C1A'; ctx.lineWidth = 2.8 * s; ctx.strokeRect(wx, wy, ww, wh);
+      ctx.beginPath(); ctx.moveTo(wx, wy + 50 * s); ctx.lineTo(wx + ww, wy + 50 * s); ctx.stroke();
+      // Yellow [-][□][×] buttons
+      ['_', '□', '×'].forEach((ch, idx) => {
+        const bx = wx + ww - (126 - idx * 40) * s, by = wy + 10 * s;
+        ctx.fillStyle = '#FFF580'; ctx.fillRect(bx, by, 32 * s, 30 * s);
+        ctx.strokeRect(bx, by, 32 * s, 30 * s);
+        ctx.fillStyle = '#1F1C1A'; ctx.font = `700 ${18 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+        ctx.fillText(ch, bx + 16 * s, by + 22 * s);
+      });
+      if (coverImg) drawCoverCrop(ctx, coverImg, wx + 22 * s, wy + 68 * s, ww - 44 * s, 370 * s, state.filter, state.coverShape, 6 * s);
+      ctx.strokeRect(wx + 22 * s, wy + 68 * s, ww - 44 * s, 370 * s);
+      // Black pixel OK button
+      ctx.fillStyle = '#1F1C1A'; ctx.fillRect(wx + 170 * s, wy + 454 * s, 160 * s, 44 * s);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = `700 ${20 * s}px "Silkscreen", "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText('OK', wx + 250 * s, wy + 484 * s);
+
+      // Saturn sticker top-left
+      ctx.save(); ctx.translate(150 * s, 160 * s); ctx.rotate(-0.35);
+      const sg = ctx.createLinearGradient(-50 * s, -50 * s, 50 * s, 50 * s);
+      sg.addColorStop(0, '#D49DFF'); sg.addColorStop(1, '#7CE0FF');
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 14 * s;
+      ctx.beginPath(); ctx.ellipse(0, 0, 92 * s, 26 * s, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = sg; ctx.strokeStyle = '#1F1C1A'; ctx.lineWidth = 3 * s;
+      ctx.beginPath(); ctx.arc(0, 0, 48 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#FFF580'; ctx.lineWidth = 12 * s;
+      ctx.beginPath(); ctx.ellipse(0, 0, 92 * s, 26 * s, 0, 0, Math.PI); ctx.stroke();
+      ctx.strokeStyle = '#1F1C1A'; ctx.lineWidth = 2.6 * s;
+      ctx.beginPath(); ctx.ellipse(0, 0, 98 * s, 32 * s, 0, 0, Math.PI); ctx.stroke();
+      ctx.restore();
+
+      // Mini Media Player bottom-right
+      const mx = 626 * s, my = 524 * s;
+      ctx.fillStyle = '#FFF8A6'; ctx.fillRect(mx, my, 210 * s, 200 * s);
+      ctx.strokeStyle = '#1F1C1A'; ctx.lineWidth = 2.6 * s; ctx.strokeRect(mx, my, 210 * s, 200 * s);
+      ctx.fillStyle = '#A9F5F2'; ctx.fillRect(mx, my + 148 * s, 210 * s, 52 * s);
+      ctx.strokeRect(mx, my + 148 * s, 210 * s, 52 * s);
+      drawPixelHeart(ctx, mx + 60 * s, my + 40 * s, 13 * s, '#F29BE6', '#FFD6F7');
+
+      drawStar4(ctx, 96 * s, 790 * s, 36 * s, '#FFF580', '#1F1C1A', 2.4 * s);
+      drawStar4(ctx, 818 * s, 148 * s, 30 * s, '#FFF580', '#1F1C1A', 2.4 * s);
+      drawBubbleTitle(ctx, state.greeting, w / 2, 878 * s, 760 * s, 60 * s, '#FFFFFF', '#1F1C1A', s);
+      ctx.fillStyle = '#4A2C5E'; ctx.font = `500 ${20 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText(state.subline, w / 2, 956 * s);
+    }
+
+    function renderLeft_decathlonCyber(ctx, w, h, s, coverImg, t) {
+      ctx.fillStyle = '#2B38B5'; ctx.fillRect(0, 0, w, h);
+      const ag = ctx.createRadialGradient(w * 0.45, h * 0.35, 40 * s, w * 0.45, h * 0.35, 560 * s);
+      ag.addColorStop(0, 'rgba(122,255,166,0.34)'); ag.addColorStop(1, 'rgba(43,56,181,0)');
+      ctx.fillStyle = ag; ctx.fillRect(0, 0, w, h);
+
+      // Perspective cyber wireframe floor
+      ctx.strokeStyle = 'rgba(122,255,166,0.36)'; ctx.lineWidth = 1.6 * s;
+      const hy = 690 * s;
+      for (let i = -8; i <= 8; i++) {
+        ctx.beginPath(); ctx.moveTo(w * 0.5 + i * 28 * s, hy); ctx.lineTo(w * 0.5 + i * 160 * s, h); ctx.stroke();
+      }
+      for (let gy = hy; gy < h; gy += 38 * s) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Vertical CD Obi-strip
+      ctx.fillStyle = '#7AFFA6'; ctx.fillRect(0, 0, 108 * s, h);
+      ctx.strokeStyle = '#141B5C'; ctx.lineWidth = 3 * s;
+      ctx.beginPath(); ctx.moveTo(108 * s, 0); ctx.lineTo(108 * s, h); ctx.stroke();
+      ctx.save(); ctx.translate(54 * s, 440 * s); ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = '#141B5C'; ctx.font = `800 ${26 * s}px "Syne", "Space Grotesk", sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText('DECATHLON HSINCHU · Y2K', 0, 8 * s);
+      ctx.restore();
+      drawBarcode(ctx, 18 * s, 910 * s, 72 * s, 110 * s, '#141B5C', 2026);
+
+      drawOrbitEllipse(ctx, 495 * s, 420 * s, 330 * s, 90 * s, -0.25, '#D8E3FF', 2.4 * s, false);
+      drawOrbitEllipse(ctx, 495 * s, 420 * s, 290 * s, 68 * s, 0.22, '#7AFFA6', 2 * s, true);
+
+      const px = 225 * s, py = 148 * s, pw = 540 * s, ph = 500 * s;
+      ctx.strokeStyle = '#7AFFA6'; ctx.lineWidth = 5 * s;
+      traceWindowShape(ctx, px - 6 * s, py - 6 * s, pw + 12 * s, ph + 12 * s, state.coverShape === 'rect' ? 'chamfer' : state.coverShape, 12 * s);
+      ctx.stroke();
+      if (coverImg) drawCoverCrop(ctx, coverImg, px, py, pw, ph, state.filter, state.coverShape === 'rect' ? 'chamfer' : state.coverShape, 10 * s);
+
+      // Retro loading bar
+      ctx.fillStyle = '#141B5C'; ctx.fillRect(px, 672 * s, pw, 24 * s);
+      ctx.fillStyle = '#7AFFA6'; ctx.fillRect(px + 4 * s, 676 * s, pw * 0.78, 16 * s);
+
+      drawStar4(ctx, 168 * s, 168 * s, 38 * s, '#7AFFA6');
+      drawStar4(ctx, 818 * s, 624 * s, 32 * s, '#FFFFFF');
+      draw3DChromeText(ctx, state.greeting, 495 * s, 812 * s, 700 * s, 58 * s, s);
+      ctx.fillStyle = '#D8E3FF'; ctx.font = `500 ${21 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText(state.subline, 495 * s, 882 * s);
+    }
+
+    function renderLeft_chromeMatrix(ctx, w, h, s, coverImg, t) {
+      ctx.fillStyle = '#0A0D10'; ctx.fillRect(0, 0, w, h);
+      // Wireframe globe top-right
+      ctx.save(); ctx.strokeStyle = 'rgba(204,255,0,0.4)'; ctx.lineWidth = 1.6 * s;
+      ctx.beginPath(); ctx.arc(740 * s, 160 * s, 96 * s, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(740 * s, 160 * s, 44 * s, 96 * s, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(740 * s, 160 * s, 96 * s, 34 * s, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+
+      // Pixel equalizer bars
+      const rnd = mulberry32(4242);
+      for (let i = 0; i < 18; i++) {
+        const bh = (20 + rnd() * 68) * s;
+        ctx.fillStyle = i % 3 === 0 ? '#CCFF00' : '#404A54';
+        ctx.fillRect(100 * s + i * 39 * s, 756 * s - bh, 26 * s, bh);
+      }
+
+      const px = 160 * s, py = 128 * s, pw = 580 * s, ph = 520 * s;
+      ctx.strokeStyle = '#CCFF00'; ctx.lineWidth = 4 * s;
+      traceWindowShape(ctx, px - 5 * s, py - 5 * s, pw + 10 * s, ph + 10 * s, state.coverShape === 'rect' ? 'chamfer' : state.coverShape, 8 * s);
+      ctx.stroke();
+      if (coverImg) drawCoverCrop(ctx, coverImg, px, py, pw, ph, state.filter, state.coverShape === 'rect' ? 'chamfer' : state.coverShape, 6 * s);
+
+      // Winamp bar
+      ctx.fillStyle = '#1B2229'; ctx.fillRect(100 * s, 774 * s, 700 * s, 40 * s);
+      ctx.strokeStyle = '#CCFF00'; ctx.lineWidth = 2 * s; ctx.strokeRect(100 * s, 774 * s, 700 * s, 40 * s);
+      ctx.fillStyle = '#CCFF00'; ctx.font = `700 ${18 * s}px "Silkscreen", "DM Mono", monospace`; ctx.textAlign = 'left';
+      ctx.fillText('▶ TRACK 01 // C&L_2026.MP3', 118 * s, 800 * s);
+
+      drawBubbleTitle(ctx, state.greeting, w / 2, 886 * s, 760 * s, 56 * s, '#CCFF00', '#0A0D10', s);
+      ctx.fillStyle = '#C8D0D8'; ctx.font = `400 ${20 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText(state.subline, w / 2, 956 * s);
+    }
+
+    function renderLeft_iceLiquid(ctx, w, h, s, coverImg, t) {
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#E3F1F8'); bg.addColorStop(0.55, '#C4E4F2'); bg.addColorStop(1, '#EFF8FC');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+      // Glossy diagonal streaks
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath(); ctx.moveTo(0, 220 * s); ctx.lineTo(w, 0); ctx.lineTo(w, 120 * s); ctx.lineTo(0, 360 * s); ctx.closePath(); ctx.fill();
+      // Dolphin silhouette arc
+      ctx.fillStyle = '#0D5C6E'; ctx.globalAlpha = 0.22;
+      ctx.beginPath(); ctx.arc(160 * s, 180 * s, 72 * s, Math.PI * 1.05, Math.PI * 1.9); ctx.lineTo(140 * s, 170 * s); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+      drawOrbitEllipse(ctx, w / 2, 410 * s, 360 * s, 110 * s, -0.2, '#0D5C6E', 2.2 * s, false);
+
+      const px = 180 * s, py = 148 * s, pw = 540 * s, ph = 520 * s;
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      safeRoundRect(ctx, px - 18 * s, py - 18 * s, pw + 36 * s, ph + 36 * s, 40 * s); ctx.fill();
+      ctx.strokeStyle = '#0D5C6E'; ctx.lineWidth = 3 * s; ctx.stroke();
+      if (coverImg) drawCoverCrop(ctx, coverImg, px, py, pw, ph, state.filter, state.coverShape, 28 * s);
+
+      drawStar4(ctx, 130 * s, 690 * s, 34 * s, '#FFFFFF', '#0D5C6E', 2 * s);
+      drawStar4(ctx, 770 * s, 150 * s, 32 * s, '#FFFFFF', '#0D5C6E', 2 * s);
+      drawBubbleTitle(ctx, state.greeting, w / 2, 816 * s, 760 * s, 62 * s, '#0D5C6E', '#FFFFFF', s);
+      ctx.fillStyle = '#0A3B47'; ctx.font = `500 ${21 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText(state.subline, w / 2, 886 * s);
+    }
+
+    function renderLeft_mcblingBarbie(ctx, w, h, s, coverImg, t) {
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.35, 30 * s, w * 0.5, h * 0.5, 620 * s);
+      bg.addColorStop(0, '#FF80C6'); bg.addColorStop(0.55, '#FF1F8F'); bg.addColorStop(1, '#B8005C');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+      // Leopard corner dots
+      const rnd = mulberry32(919);
+      for (let i = 0; i < 24; i++) {
+        const lx = i % 2 === 0 ? rnd() * 140 * s : w - rnd() * 140 * s;
+        const ly = rnd() * h;
+        ctx.fillStyle = 'rgba(255,230,109,0.28)'; ctx.beginPath(); ctx.arc(lx, ly, (10 + rnd() * 12) * s, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(60,0,30,0.45)'; ctx.lineWidth = 3 * s; ctx.stroke();
+      }
+      // Butterfly wings silhouette
+      ctx.save(); ctx.translate(w / 2, 130 * s); ctx.fillStyle = 'rgba(255,240,247,0.88)';
+      ctx.beginPath(); ctx.ellipse(-52 * s, -12 * s, 44 * s, 28 * s, -0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(52 * s, -12 * s, 44 * s, 28 * s, 0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-38 * s, 20 * s, 26 * s, 18 * s, 0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(38 * s, 20 * s, 26 * s, 18 * s, -0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      const px = 190 * s, py = 180 * s, pw = 520 * s, ph = 500 * s;
+      ctx.fillStyle = '#FFFFFF';
+      traceWindowShape(ctx, px - 12 * s, py - 12 * s, pw + 24 * s, ph + 24 * s, state.coverShape, 30 * s); ctx.fill();
+      if (coverImg) drawCoverCrop(ctx, coverImg, px, py, pw, ph, state.filter, state.coverShape, 24 * s);
+
+      drawStar4(ctx, 130 * s, 240 * s, 32 * s, '#FFE66D', '#FFFFFF', 2 * s);
+      drawStar4(ctx, 770 * s, 600 * s, 34 * s, '#FFFFFF', '#FF1F8F', 2 * s);
+      drawBubbleTitle(ctx, state.greeting, w / 2, 816 * s, 760 * s, 64 * s, '#FFFFFF', '#8A0045', s);
+      ctx.fillStyle = '#FFF0F7'; ctx.font = `500 ${21 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText(state.subline, w / 2, 886 * s);
+    }
+
+    function renderLeft_sunsetFlame(ctx, w, h, s, coverImg, t) {
+      ctx.fillStyle = '#FF4E00'; ctx.fillRect(0, 0, w, h);
+      // Top & bottom checkerboard strips
+      const sq = 36 * s;
+      for (let x = 0; x < w; x += sq) {
+        const idx = Math.floor(x / sq);
+        ctx.fillStyle = idx % 2 === 0 ? '#1A1412' : '#FAF0DC';
+        ctx.fillRect(x, 0, sq, sq); ctx.fillRect(x, h - sq, sq, sq);
+        ctx.fillStyle = idx % 2 === 1 ? '#1A1412' : '#FAF0DC';
+        ctx.fillRect(x, sq, sq, sq); ctx.fillRect(x, h - sq * 2, sq, sq);
+      }
+      // Tribal flame silhouettes
+      ctx.fillStyle = '#1A1412';
+      ctx.beginPath(); ctx.moveTo(0, 740 * s); ctx.quadraticCurveTo(180 * s, 540 * s, 320 * s, 740 * s); ctx.lineTo(w, 740 * s); ctx.lineTo(w, 920 * s); ctx.lineTo(0, 920 * s); ctx.closePath(); ctx.fill();
+
+      const px = 190 * s, py = 148 * s, pw = 520 * s, ph = 500 * s;
+      ctx.fillStyle = '#FAF0DC'; safeRoundRect(ctx, px - 12 * s, py - 12 * s, pw + 24 * s, ph + 24 * s, 20 * s); ctx.fill();
+      ctx.strokeStyle = '#1A1412'; ctx.lineWidth = 4 * s; ctx.stroke();
+      if (coverImg) drawCoverCrop(ctx, coverImg, px, py, pw, ph, state.filter, state.coverShape, 14 * s);
+
+      drawBubbleTitle(ctx, state.greeting, w / 2, 816 * s, 760 * s, 60 * s, '#FAF0DC', '#1A1412', s);
+      ctx.fillStyle = '#FF9C66'; ctx.font = `500 ${21 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText(state.subline, w / 2, 882 * s);
+    }
+
+    function renderLeft_pearlFlipphone(ctx, w, h, s, coverImg, t) {
+      // Quilted opal champagne pearl background
+      const bg = ctx.createRadialGradient(w * 0.42, h * 0.34, 40 * s, w * 0.5, h * 0.5, 680 * s);
+      bg.addColorStop(0, '#FFFDF9'); bg.addColorStop(0.55, '#F3E6D8'); bg.addColorStop(1, '#E5D1C2');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+      // Quilted diamond stitch + tiny pearl rivets
+      ctx.strokeStyle = 'rgba(198,139,121,0.22)'; ctx.lineWidth = 1.4 * s;
+      const step = 96 * s;
+      for (let d = -h; d < w + h; d += step) {
+        ctx.beginPath(); ctx.moveTo(d, 0); ctx.lineTo(d + h, h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(d, h); ctx.lineTo(d + h, 0); ctx.stroke();
+      }
+
+      // Tilted frosted SMS bubble top-left
+      ctx.save(); ctx.translate(152 * s, 108 * s); ctx.rotate(-0.08);
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      safeRoundRect(ctx, -108 * s, -32 * s, 216 * s, 64 * s, 18 * s); ctx.fill();
+      ctx.strokeStyle = '#C68B79'; ctx.lineWidth = 2.4 * s; ctx.stroke();
+      ctx.fillStyle = '#4A2E27'; ctx.font = `700 ${16 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText('✉ 1 New Msg', 0, -4 * s);
+      ctx.font = `400 ${13 * s}px "DM Mono", monospace`; ctx.fillText('C&L Tonight!', 0, 18 * s);
+      ctx.restore();
+
+      // Short antenna top-right of clamshell
+      ctx.fillStyle = '#C68B79'; safeRoundRect(ctx, 594 * s, 72 * s, 24 * s, 64 * s, 10 * s); ctx.fill();
+      ctx.fillStyle = '#F5B86E'; ctx.beginPath(); ctx.arc(606 * s, 68 * s, 14 * s, 0, Math.PI * 2); ctx.fill();
+      drawStar4(ctx, 636 * s, 52 * s, 24 * s, '#FFFFFF', '#C68B79', 1.6 * s);
+
+      // Deco-Den Pearl Clamshell Upper Body
+      const bx = 220 * s, by = 112 * s, bw = 420 * s, bh = 382 * s;
+      ctx.fillStyle = '#FFF9F3'; safeRoundRect(ctx, bx, by, bw, bh, 48 * s); ctx.fill();
+      ctx.strokeStyle = '#C68B79'; ctx.lineWidth = 6 * s; ctx.stroke();
+
+      // Alternating raised pearls & rhinestones around upper shell
+      for (let i = 0; i < 16; i++) {
+        const px = bx + 48 * s + i * ((bw - 96 * s) / 15);
+        ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#FFE8D2';
+        ctx.beginPath(); ctx.arc(px, by + 18 * s, 6.5 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#C68B79'; ctx.lineWidth = 1.2 * s; ctx.stroke();
+      }
+      // 2.0MP Camera Lens
+      ctx.fillStyle = '#332421'; ctx.beginPath(); ctx.arc(bx + 188 * s, by + 48 * s, 13 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#9CD3E8'; ctx.beginPath(); ctx.arc(bx + 188 * s, by + 48 * s, 6 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#8C5B4B'; ctx.font = `700 ${12 * s}px "DM Mono", monospace`; ctx.textAlign = 'left';
+      ctx.fillText('2.0MP', bx + 208 * s, by + 52 * s);
+
+      // Internal LCD screen
+      const sx = bx + 40 * s, sy = by + 76 * s, sw = bw - 80 * s, sh = 276 * s;
+      ctx.fillStyle = '#1F1A18'; safeRoundRect(ctx, sx, sy, sw, sh, 16 * s); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.font = `500 ${13 * s}px "DM Mono", monospace`;
+      ctx.textAlign = 'left'; ctx.fillText('3G · C&L NET', sx + 12 * s, sy + 20 * s);
+      ctx.textAlign = 'right'; ctx.fillText('✉1 ▮▮▮', sx + sw - 12 * s, sy + 20 * s);
+      if (coverImg) drawCoverCrop(ctx, coverImg, sx + 10 * s, sy + 28 * s, sw - 20 * s, sh - 38 * s, state.filter, state.coverShape, 10 * s);
+
+      // Dual-barrel rose-gold hinge
+      ctx.fillStyle = '#C68B79'; safeRoundRect(ctx, bx + 28 * s, by + bh - 8 * s, bw - 56 * s, 32 * s, 14 * s); ctx.fill();
+      ctx.fillStyle = '#F5B86E'; ctx.beginPath(); ctx.arc(bx + bw / 2, by + bh + 8 * s, 9 * s, 0, Math.PI * 2); ctx.fill();
+
+      // Lower Keypad Shell
+      const ky = by + bh + 18 * s, kh = 294 * s;
+      ctx.fillStyle = '#FFF9F3'; safeRoundRect(ctx, bx, ky, bw, kh, 48 * s); ctx.fill();
+      ctx.strokeStyle = '#C68B79'; ctx.lineWidth = 5 * s; ctx.stroke();
+
+      // 5-way metal D-pad
+      ctx.fillStyle = '#E8CFC0'; ctx.beginPath(); ctx.arc(bx + bw / 2, ky + 56 * s, 32 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#C68B79'; ctx.lineWidth = 3 * s; ctx.stroke();
+      ctx.fillStyle = '#4A2E27'; ctx.font = `700 ${14 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText('OK', bx + bw / 2, ky + 61 * s);
+
+      // 3×4 Jelly T9 Keypad
+      const keys = ['1','2','3','4','5','6','7','8','9','*','0','#'];
+      for (let i = 0; i < 12; i++) {
+        const col = i % 3, row = Math.floor(i / 3);
+        const kx = bx + 68 * s + col * 100 * s, kyy = ky + 106 * s + row * 42 * s;
+        ctx.fillStyle = '#FFFFFF'; safeRoundRect(ctx, kx, kyy, 84 * s, 32 * s, 12 * s); ctx.fill();
+        ctx.strokeStyle = '#D9B3A4'; ctx.lineWidth = 2 * s; ctx.stroke();
+        ctx.fillStyle = '#4A2E27'; ctx.font = `700 ${18 * s}px "Space Grotesk", sans-serif`; ctx.textAlign = 'center';
+        ctx.fillText(keys[i], kx + 42 * s, kyy + 22 * s);
+      }
+
+      // Dangling charm strap on right side
+      ctx.strokeStyle = '#C68B79'; ctx.lineWidth = 4 * s;
+      ctx.beginPath(); ctx.moveTo(bx + bw - 4 * s, by + bh + 8 * s); ctx.quadraticCurveTo(bx + bw + 66 * s, by + bh + 90 * s, bx + bw + 44 * s, by + bh + 180 * s); ctx.stroke();
+      drawStar4(ctx, bx + bw + 44 * s, by + bh + 184 * s, 26 * s, '#FFF5D6', '#C68B79', 2 * s);
+      drawPixelHeart(ctx, bx + bw + 26 * s, by + bh + 222 * s, 6 * s, '#E9959A');
+
+      drawBubbleTitle(ctx, state.greeting, w / 2, 878 * s, 760 * s, 56 * s, '#C68B79', '#FFFFFF', s);
+      ctx.fillStyle = '#6B493E'; ctx.font = `500 ${20 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText(state.subline, w / 2, 948 * s);
+    }
+
+    function renderLeft_win98Chrome(ctx, w, h, s, coverImg, t) {
+      ctx.fillStyle = '#C0C0C0'; ctx.fillRect(0, 0, w, h);
+      // Rainbow arc backdrop
+      ['#FF3B30','#FF9500','#FFCC00','#34C759','#007AFF','#AF52DE'].forEach((c, i) => {
+        ctx.strokeStyle = c; ctx.lineWidth = 10 * s;
+        ctx.beginPath(); ctx.arc(w / 2, 220 * s, (180 - i * 10) * s, Math.PI, 0); ctx.stroke();
+      });
+      // Main Win98 dialog window
+      const wx = 130 * s, wy = 160 * s, ww = 640 * s, wh = 540 * s;
+      ctx.fillStyle = '#DFDFDF'; ctx.fillRect(wx, wy, ww, wh);
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4 * s; ctx.strokeRect(wx, wy, ww, wh);
+      ctx.strokeStyle = '#404040'; ctx.lineWidth = 2.5 * s; ctx.strokeRect(wx + 2 * s, wy + 2 * s, ww - 4 * s, wh - 4 * s);
+      // Royal blue titlebar
+      const tb = ctx.createLinearGradient(wx, wy, wx + ww, wy);
+      tb.addColorStop(0, '#000080'); tb.addColorStop(1, '#1E6BFF');
+      ctx.fillStyle = tb; ctx.fillRect(wx + 6 * s, wy + 6 * s, ww - 12 * s, 44 * s);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = `700 ${20 * s}px "DM Mono", monospace`; ctx.textAlign = 'left';
+      ctx.fillText('C&L_2000.exe', wx + 18 * s, wy + 34 * s);
+      if (coverImg) drawCoverCrop(ctx, coverImg, wx + 22 * s, wy + 68 * s, ww - 44 * s, wh - 92 * s, state.filter, state.coverShape, 0);
+
+      // Tilted yellow Y2K warning sticker
+      ctx.save(); ctx.translate(154 * s, 748 * s); ctx.rotate(-0.08);
+      ctx.fillStyle = '#FFE600'; ctx.fillRect(-102 * s, -32 * s, 204 * s, 64 * s);
+      ctx.strokeStyle = '#111111'; ctx.lineWidth = 4 * s; ctx.strokeRect(-102 * s, -32 * s, 204 * s, 64 * s);
+      ctx.fillStyle = '#111111'; ctx.font = `800 ${17 * s}px "Space Grotesk", sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText('REMEMBER Y2K', 0, -4 * s); ctx.font = `700 ${14 * s}px "DM Mono", monospace`; ctx.fillText('12/31/99', 0, 18 * s);
+      ctx.restore();
+
+      draw3DChromeText(ctx, state.greeting, w / 2, 856 * s, 740 * s, 64 * s, s);
+      ctx.fillStyle = '#111111'; ctx.font = `500 ${20 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText(state.subline, w / 2, 932 * s);
+    }
+
+    function renderLeft_yahooIM(ctx, w, h, s, coverImg, t) {
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#4A0080'); bg.addColorStop(1, '#1B0054');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+      const wx = 120 * s, wy = 110 * s, ww = 660 * s, wh = 680 * s;
+      ctx.fillStyle = '#ECE9D8'; safeRoundRect(ctx, wx, wy, ww, wh, 14 * s); ctx.fill();
+      ctx.fillStyle = '#7B0099'; safeRoundRect(ctx, wx, wy, ww, 62 * s, [14 * s, 14 * s, 0, 0]); ctx.fill();
+      // Online green dot
+      ctx.fillStyle = '#44FF55'; ctx.beginPath(); ctx.arc(wx + 36 * s, wy + 32 * s, 10 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.font = `700 ${24 * s}px "Space Grotesk", sans-serif`; ctx.textAlign = 'left';
+      ctx.fillText('Messenger · Online', wx + 58 * s, wy + 40 * s);
+
+      if (coverImg) drawCoverCrop(ctx, coverImg, wx + 32 * s, wy + 86 * s, ww - 64 * s, 440 * s, state.filter, state.coverShape, 10 * s);
+      ctx.strokeStyle = '#7B0099'; ctx.lineWidth = 4 * s; safeRoundRect(ctx, wx + 32 * s, wy + 86 * s, ww - 64 * s, 440 * s, 10 * s); ctx.stroke();
+
+      // Yellow smiley badge
+      ctx.fillStyle = '#FFD400'; ctx.beginPath(); ctx.arc(wx + 80 * s, wy + 602 * s, 36 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#111111'; ctx.lineWidth = 3 * s; ctx.stroke();
+      ctx.fillStyle = '#111111'; ctx.beginPath(); ctx.arc(wx + 68 * s, wy + 592 * s, 5 * s, 0, Math.PI * 2); ctx.arc(wx + 92 * s, wy + 592 * s, 5 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(wx + 80 * s, wy + 602 * s, 18 * s, 0.2, Math.PI - 0.2); ctx.stroke();
+
+      // Chat box
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(wx + 136 * s, wy + 558 * s, ww - 168 * s, 88 * s);
+      ctx.strokeStyle = '#888888'; ctx.lineWidth = 2 * s; ctx.strokeRect(wx + 136 * s, wy + 558 * s, ww - 168 * s, 88 * s);
+      ctx.fillStyle = '#4A0080'; ctx.font = `700 ${20 * s}px "DM Mono", monospace`; ctx.textAlign = 'left';
+      ctx.fillText('DING! 叮咚~ C&L 2026!', wx + 152 * s, wy + 610 * s);
+
+      // BUZZ!! badge
+      ctx.save(); ctx.translate(740 * s, 148 * s); ctx.rotate(0.18);
+      ctx.fillStyle = '#FFD400'; safeRoundRect(ctx, -64 * s, -26 * s, 128 * s, 52 * s, 12 * s); ctx.fill();
+      ctx.strokeStyle = '#FF006E'; ctx.lineWidth = 4 * s; ctx.stroke();
+      ctx.fillStyle = '#FF006E'; ctx.font = `900 ${22 * s}px "Space Grotesk", sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText('BUZZ!!', 0, 8 * s);
+      ctx.restore();
+
+      drawBubbleTitle(ctx, state.greeting, w / 2, 868 * s, 760 * s, 56 * s, '#FFD400', '#1B0054', s);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = `500 ${20 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText(state.subline, w / 2, 938 * s);
+    }
+
+    function renderLeft_wretchBlog(ctx, w, h, s, coverImg, t) {
+      ctx.fillStyle = '#E4F6EC'; ctx.fillRect(0, 0, w, h);
+      // Candy pastel stripes
+      ctx.fillStyle = 'rgba(255,222,106,0.34)';
+      for (let x = 0; x < w; x += 56 * s) ctx.fillRect(x, 0, 28 * s, h);
+      // Top nav strip
+      ctx.fillStyle = '#E63B66'; ctx.fillRect(48 * s, 54 * s, w - 96 * s, 58 * s);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = `700 ${22 * s}px "Noto Sans TC", sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText('網誌  |  相簿  |  留言板  |  好友', w / 2, 92 * s);
+      // Dashed pink photo frame
+      const px = 110 * s, py = 152 * s, pw = 680 * s, ph = 520 * s;
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(px - 16 * s, py - 16 * s, pw + 32 * s, ph + 32 * s);
+      ctx.save(); ctx.setLineDash([12 * s, 8 * s]); ctx.strokeStyle = '#E63B66'; ctx.lineWidth = 4 * s;
+      ctx.strokeRect(px - 16 * s, py - 16 * s, pw + 32 * s, ph + 32 * s); ctx.restore();
+      if (coverImg) drawCoverCrop(ctx, coverImg, px, py, pw, ph, state.filter, state.coverShape, 12 * s);
+
+      // LED Visitor Counter
+      ctx.fillStyle = '#141A16'; safeRoundRect(ctx, 290 * s, 718 * s, 320 * s, 58 * s, 8 * s); ctx.fill();
+      ctx.fillStyle = '#44FF55'; ctx.font = `700 ${30 * s}px "Silkscreen", "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText('002026', w / 2, 756 * s);
+
+      drawBubbleTitle(ctx, state.greeting, w / 2, 856 * s, 760 * s, 58 * s, '#E63B66', '#FFFFFF', s);
+      ctx.fillStyle = '#2B2427'; ctx.font = `500 ${20 * s}px "DM Mono", monospace`; ctx.textAlign = 'center';
+      ctx.fillText(state.subline, w / 2, 926 * s);
+    }
+
+    function renderLeft_classicFB(ctx, w, h, s, coverImg, t) {
+      ctx.fillStyle = '#F2F4F7'; ctx.fillRect(0, 0, w, h);
+      // Classic FB blue navbar
+      ctx.fillStyle = '#3B5998'; ctx.fillRect(0, 0, w, 92 * s);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = `800 ${40 * s}px "Space Grotesk", sans-serif`; ctx.textAlign = 'left';
+      ctx.fillText('f', 48 * s, 64 * s);
+      ctx.fillStyle = '#FFFFFF'; safeRoundRect(ctx, 110 * s, 26 * s, 520 * s, 42 * s, 6 * s); ctx.fill();
+      ctx.fillStyle = '#8B9DC3'; ctx.font = `500 ${18 * s}px "DM Mono", monospace`; ctx.fillText('Search C&L 2026...', 130 * s, 54 * s);
+
+      // White status post card
+      const cx = 78 * s, cy = 140 * s, cw = 744 * s, ch = 760 * s;
+      ctx.fillStyle = '#FFFFFF'; safeRoundRect(ctx, cx, cy, cw, ch, 10 * s); ctx.fill();
+      ctx.strokeStyle = '#D8DFEA'; ctx.lineWidth = 3 * s; ctx.stroke();
+      ctx.fillStyle = '#3B5998'; ctx.font = `700 ${26 * s}px "Space Grotesk", sans-serif`; ctx.textAlign = 'left';
+      ctx.fillText('C&L · Decathlon Hsinchu', cx + 32 * s, cy + 56 * s);
+      ctx.fillStyle = '#606770'; ctx.font = `400 ${18 * s}px "DM Mono", monospace`;
+      ctx.fillText('Just now · Hsinchu Glamping', cx + 32 * s, cy + 88 * s);
+
+      if (coverImg) drawCoverCrop(ctx, coverImg, cx + 28 * s, cy + 112 * s, cw - 56 * s, 480 * s, state.filter, state.coverShape, 4 * s);
+      ctx.fillStyle = '#1D2129'; ctx.font = `700 ${32 * s}px "Space Grotesk", "Noto Sans TC", sans-serif`; ctx.textAlign = 'left';
+      ctx.fillText(state.greeting, cx + 32 * s, cy + 642 * s);
+      // Social like strip
+      ctx.fillStyle = '#EDEFF4'; ctx.fillRect(cx + 28 * s, cy + 672 * s, cw - 56 * s, 58 * s);
+      ctx.fillStyle = '#3B5998'; ctx.font = `700 ${21 * s}px "Space Grotesk", sans-serif`;
+      ctx.fillText('👍  2,026 people like this.', cx + 48 * s, cy + 708 * s);
+    }
+
+    const LEFT_RENDERERS = {
+      pastel_popup: renderLeft_pastelPopup,
+      decathlon_cyber: renderLeft_decathlonCyber,
+      chrome_matrix: renderLeft_chromeMatrix,
+      ice_liquid: renderLeft_iceLiquid,
+      mcbling_barbie: renderLeft_mcblingBarbie,
+      sunset_flame: renderLeft_sunsetFlame,
+      pearl_flipphone: renderLeft_pearlFlipphone,
+      win98_chrome: renderLeft_win98Chrome,
+      yahoo_im: renderLeft_yahooIM,
+      wretch_blog: renderLeft_wretchBlog,
+      classic_fb: renderLeft_classicFB
+    };
+
+    // =========================================================================
+    // 6. MASTER BIFOLD CARD RENDERER (1800 × 1120)
+    // =========================================================================
+    function renderBifoldCard(canvas, overrideThemeId, isPreview) {
+      if (!canvas) return;
+      const themeId = overrideThemeId || state.themeId;
+      const t = THEMES.find(x => x.id === themeId) || THEMES[0];
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const w = canvas.width, h = canvas.height, half = w / 2, s = w / 1800;
+
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+      const coverImg = getPhotoImgForSlot(state.coverIndex, isPreview);
+
+      // Left Cover Panel
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, half, h); ctx.clip();
+      const fn = LEFT_RENDERERS[t.id] || renderLeft_pastelPopup;
+      try { fn(ctx, half, h, s, coverImg, t); } catch (e) {
+        ctx.fillStyle = t.bg; ctx.fillRect(0, 0, half, h);
+      }
+      ctx.restore();
+
+      // Right 4-Photo Grid Panel (styled to match theme!)
+      if (state.gridStyle === 'film') {
+        ctx.fillStyle = '#1B191A'; ctx.fillRect(half, 0, half, h);
+        ctx.fillStyle = '#FAF8F4';
+        for (let sy = 26; sy < 1100; sy += 58) {
+          safeRoundRect(ctx, half + 16 * s, sy * s, 26 * s, 34 * s, 6 * s); ctx.fill();
+          safeRoundRect(ctx, w - 42 * s, sy * s, 26 * s, 34 * s, 6 * s); ctx.fill();
+        }
+        const ix = half + 62 * s, iw = half - 124 * s, gap = 22 * s, topH = 600 * s, botH = 380 * s;
+        ctx.fillStyle = '#FAF8F4'; ctx.fillRect(ix - 5 * s, 43 * s, iw + 10 * s, topH + 10 * s);
+        drawCoverCrop(ctx, getPhotoImgForSlot(0, isPreview), ix, 48 * s, iw, topH, state.filter, 'rect', 0);
+        const bw = (iw - gap * 2) / 3;
+        for (let i = 1; i < 4; i++) {
+          const px = ix + (i - 1) * (bw + gap), py = 688 * s;
+          ctx.fillStyle = '#FAF8F4'; ctx.fillRect(px - 4 * s, py - 4 * s, bw + 8 * s, botH + 8 * s);
+          drawCoverCrop(ctx, getPhotoImgForSlot(i, isPreview), px, py, bw, botH, state.filter, 'rect', 0);
+        }
+      } else if (state.gridStyle === 'framed') {
+        ctx.fillStyle = t.bg; ctx.fillRect(half, 0, half, h);
+        const pad = 38 * s, gap = 22 * s, gw = (half - pad * 2 - gap) / 2, gh = (h - pad * 2 - gap) / 2;
+        for (let i = 0; i < 4; i++) {
+          const px = half + pad + (i % 2) * (gw + gap), py = pad + Math.floor(i / 2) * (gh + gap);
+          ctx.fillStyle = '#FFFFFF'; safeRoundRect(ctx, px - 6 * s, py - 6 * s, gw + 12 * s, gh + 12 * s, 14 * s); ctx.fill();
+          ctx.strokeStyle = t.accent; ctx.lineWidth = 3 * s; ctx.stroke();
+          drawCoverCrop(ctx, getPhotoImgForSlot(i, isPreview), px, py, gw, gh, state.filter, 'rect', 10 * s);
+        }
+      } else {
+        ctx.fillStyle = t.bg; ctx.fillRect(half, 0, half, h);
+        const pad = 12 * s, gap = 10 * s, gw = (half - pad * 2 - gap) / 2, gh = (h - pad * 2 - gap) / 2;
+        for (let i = 0; i < 4; i++) {
+          const px = half + pad + (i % 2) * (gw + gap), py = pad + Math.floor(i / 2) * (gh + gap);
+          drawCoverCrop(ctx, getPhotoImgForSlot(i, isPreview), px, py, gw, gh, state.filter, 'rect', 6 * s);
+        }
+      }
+
+      if (state.dateStamp) {
+        ctx.fillStyle = '#FFB347';
+        ctx.font = `500 ${26 * s}px "DM Mono", monospace`;
+        ctx.textAlign = 'right';
+        ctx.fillText("'26 12 28", w - 34 * s, h - 30 * s);
+      }
+
+      // Soft center fold crease
+      const fold = ctx.createLinearGradient(half - 26 * s, 0, half + 26 * s, 0);
+      fold.addColorStop(0, 'rgba(31,28,26,0)');
+      fold.addColorStop(0.5, 'rgba(31,28,26,0.22)');
+      fold.addColorStop(1, 'rgba(31,28,26,0)');
+      ctx.fillStyle = fold; ctx.fillRect(half - 26 * s, 0, 52 * s, h);
+    }
+
+    function renderStudioPreview() {
+      const cv = document.getElementById('studio-preview-canvas');
+      if (cv) renderBifoldCard(cv, state.themeId, true);
+      const t = THEMES.find(x => x.id === state.themeId) || THEMES[0];
+      const lbl = document.getElementById('step2-active-frame-label');
+      if (lbl) lbl.textContent = `${t.name} · ${t.en}`;
+    }
+
+    function renderCaptureThumb() {
+      const cv = document.getElementById('capture-thumb-canvas');
+      if (cv) renderBifoldCard(cv, state.themeId, true);
+      const t = THEMES.find(x => x.id === state.themeId) || THEMES[0];
+      const lbl = document.getElementById('capture-theme-name');
+      if (lbl) lbl.textContent = `${t.name} · ${t.en}`;
+    }
+
+    function renderAllVisibleCanvases() {
+      if (state.step === 2) renderStudioPreview();
+      if (state.step === 3) renderCaptureThumb();
+      if (state.step === 5) renderBifoldCard(document.getElementById('final-canvas'));
+    }
+
+    // =========================================================================
+    // 7. NON-HANGING EXPORTS & iOS SAFARI / LINE LIGHTBOX SAVE
+    // =========================================================================
+    function waitFontsWithTimeout(ms) {
+      if (!document.fonts || !document.fonts.ready) return Promise.resolve();
+      return Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, ms || 900))]);
+    }
+
+    function canvasToSafeDataURL(canvas) {
+      try {
+        const url = canvas.toDataURL('image/png');
+        if (url && url.length > 100 && url !== 'data:,') return url;
+      } catch (e) {}
+      // 0.75x JPEG fallback for low-memory iOS WebViews
+      try {
+        const fb = document.createElement('canvas');
+        fb.width = Math.max(1, Math.round(canvas.width * 0.75));
+        fb.height = Math.max(1, Math.round(canvas.height * 0.75));
+        const fctx = fb.getContext('2d');
+        fctx.fillStyle = '#FFFFFF'; fctx.fillRect(0, 0, fb.width, fb.height);
+        fctx.drawImage(canvas, 0, 0, fb.width, fb.height);
+        const url2 = fb.toDataURL('image/jpeg', 0.9);
+        if (url2 && url2.length > 100) return url2;
+      } catch (e) {}
+      return '';
+    }
+
+    function openLightboxWithDataUrl(dataUrl, filename, title) {
+      if (!dataUrl) {
+        showToast('圖片產生失敗，請重試一次');
+        return;
+      }
+      document.getElementById('lightbox-title').textContent = title || '儲存圖片 / Save Image';
+      document.getElementById('lightbox-img').src = dataUrl;
+      const dl = document.getElementById('lightbox-dl-link');
+      dl.href = dataUrl;
+      dl.download = filename || 'C&L-2026.png';
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    async function exportCanvasImage(canvas, filename, label) {
+      playSound('pop');
+      await waitFontsWithTimeout(900);
+      const dataUrl = canvasToSafeDataURL(canvas);
+      if (!dataUrl) {
+        showToast('圖片產生失敗，請改用較少或較小的照片');
+        return;
+      }
+      if (isIOSOrInApp) {
+        openLightboxWithDataUrl(dataUrl, filename, label);
+        showToast('請長按圖片 → 加入照片');
+        return;
+      }
+      try {
+        const a = document.createElement('a');
+        a.download = filename; a.href = dataUrl;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast(`已下載 ${label}`);
+      } catch (e) {
+        openLightboxWithDataUrl(dataUrl, filename, label);
+      }
+    }
+
+    async function downloadBifold() {
+      const c = document.getElementById('final-canvas');
+      renderBifoldCard(c);
+      await exportCanvasImage(c, 'C&L-Y2K-Card-2026.png', '對折紀念卡 (1800×1120)');
+    }
+
+    async function downloadStrip() {
+      const t = THEMES.find(x => x.id === state.themeId) || THEMES[0];
+      const c = document.getElementById('strip-canvas');
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = t.bg; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = t.ink; ctx.textAlign = 'center';
+      ctx.font = '800 44px "Syne", "Space Grotesk", "Noto Sans TC", sans-serif';
+      ctx.fillText(state.greeting, c.width / 2, 92);
+      ctx.font = '500 18px "DM Mono", monospace';
+      ctx.fillText('★ C&L · DECATHLON HSINCHU ★', c.width / 2, 134);
+      const pw = 612, ph = 420, x = 54;
+      for (let i = 0; i < 4; i++) {
+        const y = 175 + i * (ph + 32);
+        ctx.fillStyle = '#FFFFFF'; safeRoundRect(ctx, x - 8, y - 8, pw + 16, ph + 16, 12); ctx.fill();
+        drawCoverCrop(ctx, getPhotoImgForSlot(i, false), x, y, pw, ph, state.filter, 'rect', 6);
+      }
+      ctx.fillStyle = t.ink; ctx.font = '500 20px "DM Mono", monospace';
+      ctx.fillText('2026.12.28–12.29 · Y2K NIGHT', c.width / 2, 2068);
+      await exportCanvasImage(c, 'C&L-Y2K-Strip-2026.png', '四格拍貼條 (720×2160)');
+    }
+
+    async function downloadStory() {
+      const t = THEMES.find(x => x.id === state.themeId) || THEMES[0];
+      const c = document.getElementById('story-canvas');
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = t.bg; ctx.fillRect(0, 0, c.width, c.height);
+      drawStar4(ctx, 180, 260, 48, t.accent);
+      drawStar4(ctx, 900, 1640, 56, t.accent2);
+      ctx.fillStyle = t.ink; ctx.textAlign = 'center';
+      ctx.font = '500 24px "DM Mono", monospace'; ctx.fillText('★ CLOSING & LAUNCHING ★', 540, 310);
+      ctx.font = '800 84px "Syne", "Space Grotesk", sans-serif'; ctx.fillText('C&L 2026', 540, 412);
+      ctx.font = '500 22px "DM Mono", monospace'; ctx.fillText('DECATHLON HSINCHU · 2026.12.28–29', 540, 470);
+
+      const card = document.getElementById('final-canvas');
+      renderBifoldCard(card);
+      const cw = 940, ch = (cw * 1120) / 1800;
+      ctx.save(); ctx.translate(540, 960); ctx.rotate(-0.025);
+      ctx.fillStyle = '#FFFFFF'; safeRoundRect(ctx, -cw / 2 - 14, -ch / 2 - 14, cw + 28, ch + 28, 16); ctx.fill();
+      ctx.drawImage(card, -cw / 2, -ch / 2, cw, ch);
+      ctx.restore();
+
+      ctx.fillStyle = t.ink; ctx.font = '700 34px "Space Grotesk", "Noto Sans TC", sans-serif';
+      ctx.fillText(state.subline, 540, 1460);
+      await exportCanvasImage(c, 'C&L-Y2K-Story-2026.png', 'IG 限動版 (1080×1920)');
+    }
+
+    function openFinalLightbox() {
+      const c = document.getElementById('final-canvas');
+      renderBifoldCard(c);
+      openLightboxWithDataUrl(canvasToSafeDataURL(c), 'C&L-Y2K-Card-2026.png', '對折紀念卡 / Bifold Card');
+    }
+
+    async function shareCard() {
+      const c = document.getElementById('final-canvas');
+      renderBifoldCard(c);
+      if (navigator.share && c.toBlob) {
+        c.toBlob(async blob => {
+          try {
+            const file = new File([blob], 'C&L_2026_Y2K.png', { type: 'image/png' });
+            await navigator.share({ title: 'C&L 2026 · Decathlon Hsinchu', files: [file] });
+          } catch (e) { openFinalLightbox(); }
+        }, 'image/png');
+      } else { openFinalLightbox(); }
+    }
+
+    // =========================================================================
+    // 8. UI NAVIGATION, TABS, UPLOAD AUTO-RESIZE & STRICT 4-SHOT CAPTURE
+    // =========================================================================
+    let audioCtx = null;
+    function playSound(type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t = audioCtx.currentTime;
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type === 'beep' ? 'sine' : 'triangle';
+        o.frequency.setValueAtTime(type === 'beep' ? 860 : 520, t);
+        g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+        o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.09);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      document.getElementById('sound-icon').textContent = state.soundOn ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = state.soundOn ? 'ON' : 'OFF';
+      if (state.soundOn) playSound('pop');
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === 'zh' ? 'en' : 'zh';
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      updateHeaderForStep();
+      playSound('pop');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function updateHeaderForStep() {
+      const isWf = state.step >= 2;
+      document.body.classList.toggle('in-workflow', isWf);
+      document.getElementById('header-back-btn').classList.toggle('hidden', !isWf);
+      document.getElementById('header-brand-btn').classList.toggle('hidden', isWf);
+      const lbl = document.getElementById('header-step-label');
+      lbl.classList.toggle('hidden', !isWf);
+      lbl.textContent = (state.lang === 'zh' ? STEP_LABELS_ZH : STEP_LABELS_EN)[state.step] || '';
+      document.getElementById('story-progress').classList.toggle('hidden', !isWf);
+      document.querySelectorAll('.story-seg').forEach(seg => {
+        const n = Number(seg.dataset.seg);
+        seg.classList.toggle('done', n < state.step);
+        seg.classList.toggle('active', n === state.step);
+      });
+    }
+
+    function headerBack() {
+      if (state.step === 5) goToStep(3);
+      else if (state.step === 4) goToStep(3);
+      else if (state.step === 3) goToStep(2);
+      else goToStep(1);
+    }
+
+    function goToStep(step) {
+      stopCapture(false);
+      if (state.developTimer) { clearTimeout(state.developTimer); state.developTimer = null; }
+      playSound('pop');
+      state.step = step;
+      document.body.classList.remove('compact-preview');
+      document.querySelectorAll('.step-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`step-${step}`);
+      if (target) target.classList.add('active');
+      updateHeaderForStep();
+      if (step !== 3 && state.stream) stopCamera();
+      if (step === 2) { renderThemeCarousel(); setStep2Tab(state.s2Tab); renderStudioPreview(); updateOptionPills(); }
+      if (step === 3) { renderSlots(); renderCaptureThumb(); updateOptionPills(); updateCaptureControlsUI(); }
+      if (step === 5) { renderFinalControls(); setStep5Tab(state.s5Tab); renderBifoldCard(document.getElementById('final-canvas')); saveToHistory(); }
+    }
+
+    function enterBooth() {
+      playSound('pop');
+      const wrap = document.getElementById('booth-wrap');
+      if (wrap) wrap.classList.add('booth-open');
+      setTimeout(() => { goToStep(2); if (wrap) wrap.classList.remove('booth-open'); }, 360);
+    }
+
+    function setStep2Tab(tab) {
+      state.s2Tab = tab;
+      document.querySelectorAll('[data-s2tab]').forEach(b => b.classList.toggle('active', b.dataset.s2tab === tab));
+      document.getElementById('s2-pane-frames').classList.toggle('pane-hidden-mobile', tab !== 'frames');
+      document.getElementById('s2-pane-layout').classList.toggle('pane-hidden-mobile', tab !== 'layout');
+      document.getElementById('s2-pane-text').classList.toggle('pane-hidden-mobile', tab !== 'text');
+      document.body.classList.toggle('compact-preview', tab === 'text' || tab === 'layout');
+      renderStudioPreview();
+    }
+
+    function setStep5Tab(tab) {
+      state.s5Tab = tab;
+      document.querySelectorAll('[data-s5tab]').forEach(b => b.classList.toggle('active', b.dataset.s5tab === tab));
+      document.getElementById('s5-pane-export').classList.toggle('pane-hidden-mobile', tab !== 'export');
+      document.getElementById('s5-pane-theme').classList.toggle('pane-hidden-mobile', tab !== 'theme');
+      document.getElementById('s5-pane-style').classList.toggle('pane-hidden-mobile', tab !== 'style');
+      document.body.classList.toggle('compact-preview', tab === 'style');
+      renderBifoldCard(document.getElementById('final-canvas'));
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+      renderThemeCarousel();
+    }
+
+    function renderThemeCarousel() {
+      const car = document.getElementById('theme-carousel');
+      if (!car) return;
+      car.innerHTML = '';
+      const list = state.category === 'all' ? THEMES : THEMES.filter(t => t.cat === state.category);
+      list.forEach(t => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `theme-card ${t.id === state.themeId ? 'selected' : ''}`;
+        card.onclick = () => selectTheme(t.id);
+        const tb = document.createElement('div');
+        tb.className = 'theme-thumb-box';
+        const cv = document.createElement('canvas');
+        cv.width = 450; cv.height = 280;
+        renderBifoldCard(cv, t.id, true);
+        tb.appendChild(cv);
+        const meta = document.createElement('div');
+        meta.className = 'theme-card-meta';
+        meta.innerHTML = `<div><div class="theme-card-name">${t.name}</div><div class="theme-card-sub">${t.en}</div></div><div class="swatches"><span class="swatch" style="background:${t.bg}"></span><span class="swatch" style="background:${t.accent}"></span><span class="swatch" style="background:${t.accent2}"></span></div>`;
+        card.appendChild(tb); card.appendChild(meta);
+        car.appendChild(card);
+      });
+    }
+
+    function selectTheme(id) {
+      playSound('pop'); state.themeId = id;
+      if (state.step === 2) { renderStudioPreview(); renderThemeCarousel(); }
+      if (state.step === 3) renderCaptureThumb();
+      if (state.step === 5) { renderFinalControls(); renderBifoldCard(document.getElementById('final-canvas')); }
+    }
+
+    function setGreeting(v) {
+      playSound('pop'); state.greeting = v;
+      document.getElementById('input-greeting').value = v;
+      renderStudioPreview();
+    }
+    function onTextInput() {
+      state.greeting = document.getElementById('input-greeting').value || 'Closing & Launching';
+      state.subline = document.getElementById('input-subline').value || 'C&L · Decathlon Hsinchu · 2026.12.28–29';
+      renderStudioPreview();
+    }
+    function setGridStyle(v) { state.gridStyle = v; updateOptionPills(); renderAllVisibleCanvases(); }
+    function setCoverShape(v) { state.coverShape = v; updateOptionPills(); renderAllVisibleCanvases(); }
+    function setStarDensity(v) { state.starDensity = v; updateOptionPills(); renderAllVisibleCanvases(); }
+    function setFilter(v) { state.filter = v; updateOptionPills(); if (state.step === 3) renderSlots(); renderAllVisibleCanvases(); }
+    function toggleDateStamp() { state.dateStamp = !state.dateStamp; updateOptionPills(); renderAllVisibleCanvases(); }
+
+    function updateOptionPills() {
+      document.querySelectorAll('.grid-style-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.grid === state.gridStyle));
+      document.querySelectorAll('.shape-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.shape === state.coverShape));
+      document.querySelectorAll('.star-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.stars === state.starDensity));
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('pill-active', b.dataset.filter === state.filter));
+      document.querySelectorAll('.date-toggle-sync').forEach(b => b.classList.toggle('pill-active', state.dateStamp));
+    }
+
+    // Strict 4-shot capture state machine
+    function sleep(ms, myRunId) {
+      return new Promise(resolve => {
+        if (captureState.runId !== myRunId) return resolve(false);
+        captureState.activeTimeout = setTimeout(() => {
+          captureState.activeTimeout = null;
+          resolve(captureState.runId === myRunId);
+        }, ms);
+      });
+    }
+
+    function stopCapture(toast) {
+      const wasBusy = captureState.isBusy;
+      if (captureState.activeTimeout) { clearTimeout(captureState.activeTimeout); captureState.activeTimeout = null; }
+      captureState.runId++; captureState.isBusy = false; captureState.burstActive = false;
+      const ov = document.getElementById('countdown-overlay');
+      if (ov) ov.classList.add('hidden');
+      updateCaptureControlsUI();
+      if (toast && wasBusy) showToast('已停止連拍');
+    }
+
+    function addPhotoSafe(dataUrl) {
+      if (state.photos.length >= MAX_PHOTOS) return false;
+      state.photos.push(dataUrl);
+      if (state.photos.length === 1) state.coverIndex = 0;
+      if (!dataUrl.startsWith('demo:')) getImageForUrl(dataUrl);
+      return true;
+    }
+
+    function updateCaptureControlsUI() {
+      const hasCam = !!state.stream, count = state.photos.length, rem = MAX_PHOTOS - count, busy = captureState.isBusy;
+      const sub = document.getElementById('slot-progress-subtitle');
+      if (sub) sub.textContent = `PROGRESS · ${count} / ${MAX_PHOTOS}`;
+      const pill = document.getElementById('slot-count-pill');
+      if (pill) pill.textContent = `${count} / ${MAX_PHOTOS}`;
+      const badge = document.getElementById('cam-slot-badge');
+      if (badge) badge.textContent = `${count} / ${MAX_PHOTOS}`;
+      const fh = document.getElementById('fill-hint');
+      if (fh) fh.textContent = (count > 0 && count < MAX_PHOTOS) ? `可再補拍 ${rem} 張或直接沖印` : '';
+
+      const s1 = document.getElementById('shoot-one-btn');
+      const sb = document.getElementById('burst-btn');
+      const sc = document.getElementById('cancel-burst-btn');
+      if (s1) { s1.classList.toggle('hidden', !hasCam); s1.disabled = busy || count >= MAX_PHOTOS; }
+      if (sb) {
+        sb.classList.toggle('hidden', !hasCam); sb.disabled = busy;
+        document.getElementById('burst-btn-label').textContent = count === 0 ? '連拍四張' : (count < 4 ? `連拍補滿(${rem})` : '重拍四張');
+      }
+      if (sc) sc.classList.toggle('hidden', !busy);
+    }
+
+    function captureVideoFrameSync() {
+      const vid = document.getElementById('camera-video');
+      if (!vid || !vid.videoWidth || state.photos.length >= MAX_PHOTOS) return false;
+      const cv = document.createElement('canvas');
+      const scale = Math.min(1, 1280 / Math.max(vid.videoWidth, vid.videoHeight));
+      cv.width = Math.round(vid.videoWidth * scale);
+      cv.height = Math.round(vid.videoHeight * scale);
+      const ctx = cv.getContext('2d');
+      if (state.mirror) { ctx.translate(cv.width, 0); ctx.scale(-1, 1); }
+      ctx.drawImage(vid, 0, 0, cv.width, cv.height);
+      const url = cv.toDataURL('image/jpeg', 0.88);
+      if (addPhotoSafe(url)) {
+        playSound('shutter');
+        const fl = document.getElementById('flash-overlay');
+        fl.classList.remove('hidden'); fl.classList.add('camera-flash');
+        setTimeout(() => { fl.classList.add('hidden'); fl.classList.remove('camera-flash'); }, 360);
+        renderSlots(); renderCaptureThumb(); updateCaptureControlsUI();
+        return true;
+      }
+      return false;
+    }
+
+    async function startSingleShot() {
+      if (captureState.isBusy || !state.stream || state.photos.length >= MAX_PHOTOS) return;
+      const myRun = ++captureState.runId; captureState.isBusy = true; updateCaptureControlsUI();
+      const ov = document.getElementById('countdown-overlay'), num = document.getElementById('countdown-num'), hud = document.getElementById('countdown-hud');
+      ov.classList.remove('hidden'); hud.textContent = `單拍 · 第 ${state.photos.length + 1} / 4 張`;
+      try {
+        for (let s = 3; s >= 1; s--) {
+          if (captureState.runId !== myRun) return;
+          num.textContent = String(s); playSound('beep');
+          if (!(await sleep(800, myRun))) return;
+        }
+        ov.classList.add('hidden'); captureVideoFrameSync();
+      } finally { if (captureState.runId === myRun) stopCapture(false); }
+    }
+
+    async function startBurst() {
+      if (captureState.isBusy || !state.stream) return;
+      if (state.photos.length >= MAX_PHOTOS) { state.photos = []; state.coverIndex = 0; renderSlots(); }
+      const target = MAX_PHOTOS - state.photos.length;
+      const myRun = ++captureState.runId; captureState.isBusy = true; captureState.burstActive = true; updateCaptureControlsUI();
+      const ov = document.getElementById('countdown-overlay'), num = document.getElementById('countdown-num'), hud = document.getElementById('countdown-hud');
+      try {
+        for (let i = 0; i < target; i++) {
+          if (captureState.runId !== myRun || state.photos.length >= MAX_PHOTOS) break;
+          ov.classList.remove('hidden'); hud.textContent = `連拍 · 第 ${state.photos.length + 1} / 4 張`;
+          for (let s = 3; s >= 1; s--) {
+            if (captureState.runId !== myRun) return;
+            num.textContent = String(s); playSound('beep');
+            if (!(await sleep(800, myRun))) return;
+          }
+          ov.classList.add('hidden'); captureVideoFrameSync();
+          if (i < target - 1 && state.photos.length < MAX_PHOTOS) {
+            hud.textContent = `已完成 ${state.photos.length} / 4`; num.textContent = '換動作!'; ov.classList.remove('hidden');
+            if (!(await sleep(850, myRun))) return;
+          }
+        }
+      } finally { if (captureState.runId === myRun) stopCapture(false); }
+    }
+
+    async function startCamera() {
+      const err = document.getElementById('camera-error-hint'); err.textContent = '';
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        err.textContent = '此瀏覽器不支援相機，請使用「上傳照片」或「試玩範例」'; return false;
+      }
+      try {
+        if (state.stream) stopCamera();
+        state.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.facingMode, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
+        const vid = document.getElementById('camera-video');
+        vid.srcObject = state.stream; vid.classList.remove('hidden');
+        vid.style.transform = state.mirror ? 'scaleX(-1)' : 'scaleX(1)';
+        document.getElementById('idle-actions').classList.add('hidden');
+        document.getElementById('cam-guide').classList.remove('hidden');
+        document.getElementById('cam-dot').style.background = '#55C57A';
+        document.getElementById('cam-status').textContent = '鏡頭開啟';
+        updateCaptureControlsUI(); return true;
+      } catch (e) {
+        err.textContent = '無法存取相機權限，請改用「上傳照片」或「試玩範例」'; return false;
+      }
+    }
+
+    function stopCamera() {
+      stopCapture(false);
+      if (state.stream) { state.stream.getTracks().forEach(t => t.stop()); state.stream = null; }
+      const vid = document.getElementById('camera-video');
+      vid.srcObject = null; vid.classList.add('hidden');
+      document.getElementById('idle-actions').classList.remove('hidden');
+      document.getElementById('cam-guide').classList.add('hidden');
+      document.getElementById('cam-dot').style.background = '#9E2A2B';
+      document.getElementById('cam-status').textContent = '鏡頭關閉';
+      updateCaptureControlsUI();
+    }
+
+    function toggleMirror() { state.mirror = !state.mirror; document.getElementById('camera-video').style.transform = state.mirror ? 'scaleX(-1)' : 'scaleX(1)'; }
+    async function switchCamera() { state.facingMode = state.facingMode === 'user' ? 'environment' : 'user'; state.mirror = state.facingMode === 'user'; await startCamera(); }
+    async function handleTakePhotoBtn() { if (!state.stream) await startCamera(); }
+
+    function triggerUpload() {
+      if (state.photos.length >= MAX_PHOTOS) { showToast('已滿 4 張！請先刪除或清除重拍'); return; }
+      const inp = document.getElementById('file-input'); inp.value = ''; inp.click();
+    }
+
+    // Auto-resize uploaded iPhone photos to max 1280px JPEG 0.88 for iOS memory safety
+    function resizeImageFile(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1280;
+            const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+            const cv = document.createElement('canvas');
+            cv.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            cv.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            try { resolve(cv.toDataURL('image/jpeg', 0.88)); }
+            catch (e) { resolve(ev.target.result); }
+          };
+          img.onerror = () => resolve(null);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFilesSelected(e) {
+      const rem = MAX_PHOTOS - state.photos.length;
+      if (rem <= 0) return;
+      const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/')).slice(0, rem);
+      for (const f of files) {
+        const resized = await resizeImageFile(f);
+        if (resized) addPhotoSafe(resized);
+      }
+      renderSlots(); renderCaptureThumb(); updateCaptureControlsUI();
+    }
+
+    function loadDemoPhotos() {
+      stopCapture(false);
+      state.photos = ['demo:0', 'demo:1', 'demo:2', 'demo:3'];
+      state.coverIndex = 0;
+      if (state.step === 3) { renderSlots(); renderCaptureThumb(); updateCaptureControlsUI(); }
+      showToast('已載入 4 張黑白範例照！');
+    }
+
+    function removePhotoAt(i) {
+      state.photos.splice(i, 1);
+      if (state.coverIndex >= state.photos.length) state.coverIndex = Math.max(0, state.photos.length - 1);
+      renderSlots(); renderCaptureThumb(); updateCaptureControlsUI();
+    }
+    function clearPhotos() { state.photos = []; state.coverIndex = 0; renderSlots(); renderCaptureThumb(); updateCaptureControlsUI(); }
+    function startNewSession() { state.photos = []; state.coverIndex = 0; goToStep(2); }
+
+    function getCssFilter(f) {
+      if (f === 'bw') return 'grayscale(100%) contrast(1.16)';
+      if (f === 'cool_y2k') return 'grayscale(100%) contrast(1.2) sepia(0.08) hue-rotate(175deg)';
+      if (f === 'warm_film') return 'grayscale(100%) sepia(0.3) contrast(1.1)';
+      if (f === 'soft_matte') return 'contrast(0.92) brightness(1.06) saturate(0.86)';
+      return 'contrast(1.06) saturate(1.12)';
+    }
+
+    function renderSlots() {
+      const grid = document.getElementById('slots-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (let i = 0; i < MAX_PHOTOS; i++) {
+        const slot = state.photos[i] || null;
+        const box = document.createElement('div');
+        box.className = `slot-box ${slot ? 'filled' : ''} ${slot && state.coverIndex === i ? 'cover' : ''}`;
+        if (slot) {
+          const img = document.createElement('img');
+          img.src = slot.startsWith('demo:') ? (demoImages[Number(slot.split(':')[1])]?.url || '') : slot;
+          img.style.filter = getCssFilter(state.filter);
+          img.onclick = () => { state.coverIndex = i; renderSlots(); renderCaptureThumb(); showToast(`★ 封面 #${i + 1}`); };
+          box.appendChild(img);
+          if (state.coverIndex === i) {
+            const b = document.createElement('span'); b.className = 'slot-badge'; b.textContent = '★ 封面'; box.appendChild(b);
+          }
+          const del = document.createElement('button');
+          del.type = 'button'; del.className = 'slot-del'; del.textContent = '×';
+          del.onclick = ev => { ev.stopPropagation(); removePhotoAt(i); };
+          box.appendChild(del);
+        } else {
+          box.onclick = () => triggerUpload();
+          box.innerHTML = `<span class="font-mono-ed" style="font-size:13px;color:var(--muted);">0${i + 1}</span><span style="font-size:12px;color:var(--muted);">+</span>`;
+        }
+        grid.appendChild(box);
+      }
+    }
+
+    // Step 4 Printer
+    function tryStartPrinting() {
+      stopCapture(false);
+      if (state.photos.length === 0) { showToast('請先拍照、上傳或按「試玩範例」'); goToStep(3); return; }
+      goToStep(4);
+      renderBifoldCard(document.getElementById('printer-canvas'));
+      const card = document.getElementById('eject-card');
+      card.classList.remove('ejecting', 'developed');
+      void card.offsetWidth;
+      setTimeout(() => card.classList.add('ejecting'), 80);
+      state.developTimer = setTimeout(() => skipDevelop(), 2800);
+    }
+
+    function skipDevelop() {
+      if (state.developTimer) { clearTimeout(state.developTimer); state.developTimer = null; }
+      document.getElementById('eject-card').classList.add('developed');
+      setTimeout(() => goToStep(5), 420);
+    }
+
+    // Step 5 Final Controls & History Drawer
+    function renderFinalControls() {
+      const tb = document.getElementById('final-themes');
+      if (tb) {
+        tb.innerHTML = '';
+        THEMES.forEach(t => {
+          const b = document.createElement('button'); b.type = 'button';
+          b.className = `btn-sketch btn-sm ${t.id === state.themeId ? 'pill-active' : ''}`;
+          b.onclick = () => selectTheme(t.id);
+          b.innerHTML = `<span class="swatch" style="background:${t.bg};margin:0;"></span>${t.name}`;
+          tb.appendChild(b);
+        });
+      }
+      const cb = document.getElementById('final-covers');
+      if (cb) {
+        cb.innerHTML = '';
+        for (let i = 0; i < Math.max(1, state.photos.length); i++) {
+          const b = document.createElement('button'); b.type = 'button';
+          b.className = `btn-sketch btn-sm font-mono-ed ${state.coverIndex === i ? 'pill-active' : ''}`;
+          b.textContent = String(i + 1);
+          b.onclick = () => { state.coverIndex = i; renderFinalControls(); renderBifoldCard(document.getElementById('final-canvas')); };
+          cb.appendChild(b);
+        }
+      }
+      document.getElementById('final-greeting').value = state.greeting;
+      document.getElementById('final-subline').value = state.subline;
+      updateOptionPills();
+    }
+
+    function syncFromFinal() {
+      state.greeting = document.getElementById('final-greeting').value || 'Closing & Launching';
+      state.subline = document.getElementById('final-subline').value || 'C&L · Decathlon Hsinchu · 2026.12.28–29';
+      renderBifoldCard(document.getElementById('final-canvas'));
+    }
+
+    function saveToHistory() {
+      try {
+        const c = document.getElementById('final-canvas');
+        const th = document.createElement('canvas'); th.width = 420; th.height = 262;
+        th.getContext('2d').drawImage(c, 0, 0, 420, 262);
+        state.history.unshift({ url: th.toDataURL('image/jpeg', 0.7), greeting: state.greeting, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+        if (state.history.length > 8) state.history.pop();
+        localStorage.setItem('cl_y2k_history_v3', JSON.stringify(state.history));
+        updateHistoryBadge();
+      } catch (e) {}
+    }
+
+    function updateHistoryBadge() {
+      const b = document.getElementById('history-badge');
+      if (!b) return;
+      b.textContent = String(state.history.length);
+      b.classList.toggle('hidden', state.history.length === 0);
+    }
+
+    function openHistoryDrawer() {
+      const list = document.getElementById('history-list'); list.innerHTML = '';
+      if (!state.history.length) list.innerHTML = '<p style="font-size:12px;color:var(--muted);text-align:center;padding:30px 0;">尚無紀錄</p>';
+      else state.history.forEach(item => {
+        const el = document.createElement('div'); el.className = 'ink-card'; el.style.padding = '8px';
+        el.innerHTML = `<img src="${item.url}" style="width:100%;height:auto;display:block;border-radius:6px;" /><div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;"><strong>${item.greeting}</strong><span style="color:var(--muted);">${item.time}</span></div>`;
+        list.appendChild(el);
+      });
+      document.getElementById('history-drawer').classList.remove('hidden');
+    }
+    function closeHistoryDrawer() { document.getElementById('history-drawer').classList.add('hidden'); }
+    function clearHistory() { state.history = []; try { localStorage.removeItem('cl_y2k_history_v3'); } catch (e) {} updateHistoryBadge(); openHistoryDrawer(); }
+
+    // Subtle desktop tilt on final card
+    const tiltEl = document.getElementById('final-card-tilt');
+    if (tiltEl) {
+      tiltEl.addEventListener('mousemove', e => {
+        if (window.innerWidth <= 767) return;
+        const r = tiltEl.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        tiltEl.style.transform = `rotateY(${(px - 0.5) * 6}deg) rotateX(${-(py - 0.5) * 6}deg)`;
+      });
+      tiltEl.addEventListener('mouseleave', () => { tiltEl.style.transform = 'none'; });
+    }
+
+    window.addEventListener('resize', () => renderAllVisibleCanvases());
+    window.addEventListener('orientationchange', () => setTimeout(renderAllVisibleCanvases, 180));
+    window.addEventListener('pagehide', () => stopCapture(false));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopCapture(false); });
+
+    function initApp() {
+      generateEditorialDemoPhotos();
+      try {
+        const saved = JSON.parse(localStorage.getItem('cl_y2k_history_v3') || '[]');
+        if (Array.isArray(saved)) { state.history = saved; updateHistoryBadge(); }
+      } catch (e) {}
+      updateHeaderForStep();
+      updateOptionPills();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+    else initApp();
+  </script>
+</body>
+</html>
